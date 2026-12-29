@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>LinkDrop — Next-Gen Cyberpunk Link-Hub</title>
+    <title>LinkDrop — Cyberpunk Link-Hub &amp; HTML-Game Plattform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -81,162 +81,116 @@
 
         /* Glassmorphism-Panels & Karten */
         .glass-panel {
-            background: rgba(12, 17, 30, 0.72);
+            background: rgba(12, 17, 30, 0.78);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border: 1px solid rgba(255, 255, 255, 0.09);
         }
         .glass-card {
             position: relative;
-            background: linear-gradient(145deg, rgba(18, 24, 42, 0.84), rgba(10, 14, 26, 0.88));
+            background: linear-gradient(145deg, rgba(18, 24, 42, 0.86), rgba(10, 14, 26, 0.90));
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
             border: 1px solid rgba(255, 255, 255, 0.08);
             transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
             overflow: hidden;
         }
-        .glass-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -120%;
-            width: 70%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(0, 240, 255, 0.06), transparent);
-            transform: skewX(-20deg);
-            transition: left 0.65s ease;
-            pointer-events: none;
-        }
         .glass-card:hover {
-            transform: translateY(-3px);
-            border-color: rgba(0, 240, 255, 0.4);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 240, 255, 0.14);
-        }
-        .glass-card:hover::before {
-            left: 160%;
+            transform: translateY(-2px);
+            border-color: rgba(0, 240, 255, 0.38);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), 0 0 18px rgba(0, 240, 255, 0.14);
         }
         .glass-card-featured {
-            background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(15, 20, 36, 0.90) 45%, rgba(139, 92, 246, 0.14));
-            border: 1px solid rgba(251, 191, 36, 0.48);
-            box-shadow: 0 0 28px rgba(251, 191, 36, 0.14), inset 0 0 24px rgba(251, 191, 36, 0.04);
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.10), rgba(15, 20, 36, 0.92) 45%, rgba(139, 92, 246, 0.14));
+            border: 1px solid rgba(251, 191, 36, 0.50);
+            box-shadow: 0 0 28px rgba(251, 191, 36, 0.15), inset 0 0 24px rgba(251, 191, 36, 0.04);
         }
 
-        /* Scrollbar verstecken */
         .no-scrollbar::-webkit-scrollbar { display: none; }
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-        /* Animationen */
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        .animate-fade-in { animation: fadeInUp 0.28s ease-out forwards; }
+        .animate-fade-in { animation: fadeInUp 0.25s ease-out forwards; }
 
         @keyframes heartPop {
             0% { transform: scale(1); }
-            40% { transform: scale(1.38); }
-            75% { transform: scale(0.92); }
+            45% { transform: scale(1.38); }
             100% { transform: scale(1); }
         }
-        .animate-pop { animation: heartPop 0.32s cubic-bezier(0.17, 0.89, 0.32, 1.49); }
+        .animate-pop { animation: heartPop 0.3s ease; }
 
-        /* Animierte Namens-Schriften (Name-Styles) */
+        /* Animierte Name-Styles */
         @keyframes nameGradientFlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
-        @keyframes namePulseGlow {
-            0%, 100% { filter: brightness(1); }
-            50% { filter: brightness(1.28); }
-        }
-        .name-style-default {
-            color: #f8fafc;
-        }
+        .name-style-default { color: #f8fafc; }
         .name-style-rainbow {
             background: linear-gradient(90deg, #ff007f, #ff7b00, #ffd500, #00ff9d, #00f0ff, #8b5cf6, #ff007f);
             background-size: 280% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
             animation: nameGradientFlow 4.5s linear infinite;
-            filter: drop-shadow(0 0 6px rgba(255, 0, 127, 0.28));
             font-weight: 700;
         }
         .name-style-gold {
             background: linear-gradient(110deg, #b45309, #fbbf24, #fef08a, #f59e0b, #b45309);
             background-size: 240% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 3.6s ease-in-out infinite;
-            filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.42));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 3.5s ease-in-out infinite;
             font-weight: 700;
         }
         .name-style-fire {
             background: linear-gradient(90deg, #dc2626, #f97316, #facc15, #ef4444, #dc2626);
             background-size: 240% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 2.6s linear infinite;
-            filter: drop-shadow(0 0 7px rgba(249, 115, 22, 0.45));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 2.5s linear infinite;
             font-weight: 700;
         }
         .name-style-cyber {
             background: linear-gradient(90deg, #00f0ff, #38bdf8, #818cf8, #00f0ff);
             background-size: 220% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 3.2s linear infinite, namePulseGlow 2.4s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.48));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 3s linear infinite;
             font-weight: 700;
         }
         .name-style-neonpink {
             background: linear-gradient(90deg, #ff007f, #ec4899, #c084fc, #ff007f);
             background-size: 220% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 3.2s linear infinite, namePulseGlow 2.4s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(255, 0, 127, 0.48));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 3s linear infinite;
             font-weight: 700;
         }
         .name-style-galaxy {
             background: linear-gradient(90deg, #a855f7, #6366f1, #06b6d4, #d946ef, #a855f7);
             background-size: 260% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 4.2s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(139, 92, 246, 0.45));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 4s ease-in-out infinite;
             font-weight: 700;
         }
         .name-style-ice {
             background: linear-gradient(90deg, #67e8f9, #e0f2fe, #bae6fd, #38bdf8, #67e8f9);
             background-size: 240% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
             animation: nameGradientFlow 3.5s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(186, 230, 253, 0.45));
             font-weight: 700;
         }
         .name-style-matrix {
             background: linear-gradient(90deg, #16a34a, #4ade80, #22c55e, #86efac, #16a34a);
             background-size: 220% 100%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            color: transparent;
-            animation: nameGradientFlow 2.8s linear infinite, namePulseGlow 2.2s ease-in-out infinite;
-            filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.45));
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent; color: transparent;
+            animation: nameGradientFlow 2.8s linear infinite;
             font-weight: 700;
         }
     </style>
@@ -246,7 +200,6 @@
     <!-- Header -->
     <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
         <div class="max-w-6xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-            <!-- Logo -->
             <button id="logoHomeBtn" type="button" class="flex items-center gap-2.5 cursor-pointer group flex-shrink-0">
                 <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-cyber-cyan via-cyber-purple to-cyber-pink flex items-center justify-center shadow-neon-cyan group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -258,13 +211,10 @@
                 </span>
             </button>
 
-            <!-- Rechte Aktionen -->
             <div class="flex items-center gap-2 sm:gap-3">
                 <button id="openAddModalBtn" type="button" class="px-3 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink text-white text-xs sm:text-sm font-semibold shadow-neon-cyan hover:opacity-95 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer flex-shrink-0">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path>
-                    </svg>
-                    <span class="hidden sm:inline">Link eintragen</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                    <span class="hidden sm:inline">Link / Spiel eintragen</span>
                     <span class="sm:hidden">Posten</span>
                 </button>
 
@@ -278,9 +228,7 @@
                         <div id="userAvatar" class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyber-cyan to-cyber-purple text-black font-bold text-sm flex items-center justify-center uppercase">U</div>
                         <span id="userDisplayNameHeader" class="hidden sm:inline text-xs font-semibold text-white max-w-[120px] truncate">User</span>
                         <span id="headerAdminBadge" class="hidden px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/40 uppercase">Admin</span>
-                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                        </svg>
+                        <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
                     </button>
 
                     <div id="userDropdown" class="hidden absolute right-0 top-12 w-56 glass-panel border border-white/15 rounded-2xl p-2 shadow-2xl z-50 animate-fade-in">
@@ -292,20 +240,14 @@
                             <p id="dropdownUserName" class="text-sm font-semibold text-white truncate mt-0.5">-</p>
                             <p id="dropdownUserEmail" class="text-xs text-slate-400 truncate">-</p>
                         </div>
-                        <button id="dropdownAllLinksBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/10 hover:text-cyber-cyan transition-colors flex items-center gap-2 cursor-pointer">
-                            <span>🌐</span><span>Alle Links</span>
+                        <button id="dropdownProfileStyleBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/10 hover:text-cyber-pink transition-colors flex items-center gap-2 cursor-pointer">
+                            <span>🎨</span><span>Profil &amp; Name-Style</span>
                         </button>
                         <button id="dropdownMyLinksBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/10 hover:text-cyber-cyan transition-colors flex items-center gap-2 cursor-pointer">
                             <span>📂</span><span>Meine Beiträge</span>
                         </button>
-                        <button id="dropdownProfileStyleBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/10 hover:text-cyber-pink transition-colors flex items-center gap-2 cursor-pointer">
-                            <span>🎨</span><span>Profil &amp; Name-Style</span>
-                        </button>
-                        <button id="dropdownLeaderboardBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-slate-200 hover:bg-white/10 hover:text-cyber-gold transition-colors flex items-center gap-2 cursor-pointer">
-                            <span>🏆</span><span>Leaderboard</span>
-                        </button>
                         <button id="dropdownAdminUsersBtn" type="button" class="hidden w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-cyber-gold hover:bg-cyber-gold/10 transition-colors flex items-center gap-2 cursor-pointer">
-                            <span>🛡️</span><span>Benutzer verwalten</span>
+                            <span>🛡️</span><span>Admin-Cockpit</span>
                         </button>
                         <div class="border-t border-white/10 my-1"></div>
                         <button id="logoutBtn" type="button" class="w-full text-left px-3 py-2 rounded-xl text-xs sm:text-sm text-cyber-pink hover:bg-cyber-pink/15 transition-colors flex items-center gap-2 cursor-pointer">
@@ -320,27 +262,25 @@
     <!-- Hauptbereich -->
     <main class="max-w-6xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
 
-        <!-- Hero & Live-Statistik-Leiste -->
+        <!-- Hero & Statistiken -->
         <section class="text-center mb-6 sm:mb-8">
             <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight mb-2.5">
-                Promoted <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink">Links. Maximaler Reach.</span>
+                Promoted <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-cyan via-cyber-purple to-cyber-pink">Links &amp; Games.</span>
             </h1>
             <p class="text-slate-400 text-xs sm:text-base max-w-2xl mx-auto mb-5">
-                Teile deine Websites, TikToks, Instagram-Pages, YouTube-Kanäle & Discord-Server mit der Community – inkl. Klick-Tracking, Trending-Spotlight & Creator-Ranking.
+                Teile deine Websites, TikToks, Instagram-Pages, YouTube-Kanäle, Discord-Server oder lade eigene HTML5-Spiele direkt zum Spielen hoch.
             </p>
-
-            <!-- Statistik-Karten -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4 max-w-3xl mx-auto">
                 <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-cyber-cyan/20">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Links</p>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Links &amp; Games</p>
                     <p id="statTotalLinks" class="font-display text-xl sm:text-2xl font-bold text-cyber-cyan mt-0.5">0</p>
                 </div>
                 <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-cyber-purple/25">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Klicks</p>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Klicks</p>
                     <p id="statTotalClicks" class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">0</p>
                 </div>
                 <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-cyber-pink/25">
-                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Gesamt-Likes</p>
+                    <p class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Likes</p>
                     <p id="statTotalLikes" class="font-display text-xl sm:text-2xl font-bold text-cyber-pink mt-0.5">0</p>
                 </div>
                 <div class="glass-panel rounded-2xl p-3 sm:p-4 border border-cyber-gold/25">
@@ -353,38 +293,35 @@
         <!-- Navigations-Tabs -->
         <div class="mb-5 flex justify-center">
             <div class="inline-flex flex-wrap justify-center p-1.5 rounded-2xl glass-panel border border-white/10 shadow-xl gap-1">
-                <button id="tabAllLinks" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-neon-cyan cursor-pointer">
+                <button id="tabAllLinks" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-neon-cyan cursor-pointer">
                     🌐 Alle Links
                 </button>
-                <button id="tabLeaderboard" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyber-gold transition-all cursor-pointer">
+                <button id="tabLeaderboard" type="button" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyber-gold cursor-pointer">
                     🏆 Leaderboard
                 </button>
-                <button id="tabMyLinks" type="button" class="hidden px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all items-center gap-1.5 cursor-pointer">
+                <button id="tabMyLinks" type="button" class="hidden px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white items-center gap-1.5 cursor-pointer">
                     <span>📂 Meine</span>
                     <span id="myLinksBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-white/10 text-cyber-cyan font-bold">0</span>
                 </button>
-                <button id="tabAdminUsers" type="button" class="hidden px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cyber-gold hover:text-white transition-all items-center gap-1.5 cursor-pointer">
+                <button id="tabAdminUsers" type="button" class="hidden px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cyber-gold hover:text-white items-center gap-1.5 cursor-pointer">
                     <span>🛡️ Admin</span>
                     <span id="adminUsersBadge" class="px-1.5 py-0.5 rounded-full text-[10px] bg-cyber-gold/20 text-cyber-gold font-bold">0</span>
                 </button>
             </div>
         </div>
 
-        <!-- Trending / Featured Spotlight Banner -->
+        <!-- Spotlight Banner -->
         <section id="spotlightSection" class="hidden mb-6 animate-fade-in"></section>
 
-        <!-- Such-, Sortier- & Kategorie-Leiste -->
+        <!-- Filter & Suche -->
         <section id="filtersSection" class="glass-panel rounded-2xl p-3 sm:p-4 mb-5 space-y-3 shadow-xl">
             <div class="flex flex-col sm:flex-row gap-3">
                 <div class="relative flex-1">
-                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"></path>
-                    </svg>
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"></path></svg>
                     <input id="searchInput" type="text" placeholder="Suche nach Titel, #tag, Beschreibung oder Creator..."
-                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan transition-all">
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan">
                 </div>
-                <select id="sortSelect" class="sm:w-56 px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white text-xs sm:text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan cursor-pointer">
-                    <option value="trend">🔥 Trend-Score</option>
+                <select id="sortSelect" class="sm:w-52 px-3.5 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white text-xs sm:text-sm focus:outline-none focus:border-cyber-cyan cursor-pointer">
                     <option value="newest">🕒 Neueste zuerst</option>
                     <option value="clicks">👁️ Meiste Klicks</option>
                     <option value="likes">❤️ Beliebteste</option>
@@ -399,71 +336,59 @@
             <button id="clearSearchChip" type="button" class="hidden text-xs text-cyber-cyan hover:underline cursor-pointer">Filter zurücksetzen</button>
         </div>
 
-        <!-- Leaderboard Section -->
+        <!-- Leaderboard -->
         <section id="leaderboardSection" class="hidden space-y-4 mb-8">
-            <div class="glass-panel rounded-2xl p-5 border border-cyber-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <div>
-                    <h2 class="font-display text-xl font-bold text-white flex items-center gap-2">
-                        <span>🏆</span><span>Top Creator Leaderboard</span>
-                    </h2>
-                    <p class="text-xs sm:text-sm text-slate-400">Die erfolgreichsten Creator sortiert nach Likes & Klicks.</p>
-                </div>
+            <div class="glass-panel rounded-2xl p-5 border border-cyber-gold/30">
+                <h2 class="font-display text-xl font-bold text-white flex items-center gap-2"><span>🏆</span><span>Top Creator Leaderboard</span></h2>
+                <p class="text-xs sm:text-sm text-slate-400">Die erfolgreichsten Creator nach Likes &amp; Klicks.</p>
             </div>
             <div id="leaderboardList" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
         </section>
 
-        <!-- Admin-Cockpit Section -->
+        <!-- Admin-Cockpit -->
         <section id="adminUsersSection" class="hidden space-y-4 mb-8">
             <div class="glass-panel rounded-2xl p-4 sm:p-5 border border-cyber-gold/35 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                    <h3 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2">
-                        <span>🛡️</span><span>Admin-Cockpit</span>
-                    </h3>
-                    <p id="adminStatsSummary" class="text-xs sm:text-sm text-slate-400 mt-0.5">
-                        Verwalte Benutzerkonten, Sperren und Plattform-Inhalte.
-                    </p>
+                    <h3 class="font-display text-lg sm:text-xl font-bold text-white flex items-center gap-2"><span>🛡️</span><span>Benutzer verwalten</span></h3>
+                    <p id="adminStatsSummary" class="text-xs sm:text-sm text-slate-400 mt-0.5">Admin-Cockpit für alle Konten und Inhalte.</p>
                 </div>
-                <div class="relative w-full sm:w-64 flex-shrink-0">
-                    <input type="text" id="adminUserSearchInput" placeholder="Nutzer oder E-Mail suchen..."
-                        class="w-full px-4 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyber-gold focus:ring-1 focus:ring-cyber-gold">
-                </div>
+                <input type="text" id="adminUserSearchInput" placeholder="Nutzer oder E-Mail suchen..."
+                    class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-black/45 border border-white/10 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none focus:border-cyber-gold">
             </div>
             <div id="adminUsersGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-            <div id="adminUsersEmpty" class="hidden glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">
-                Keine passenden Benutzer gefunden.
-            </div>
+            <div id="adminUsersEmpty" class="hidden glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">Keine passenden Benutzer gefunden.</div>
         </section>
 
         <!-- Ladezustand -->
         <div id="loadingState" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <div class="glass-card rounded-2xl p-5 h-56 animate-pulse bg-white/5"></div>
-            <div class="glass-card rounded-2xl p-5 h-56 animate-pulse bg-white/5"></div>
-            <div class="glass-card rounded-2xl p-5 h-56 animate-pulse bg-white/5 hidden lg:block"></div>
+            <div class="glass-card rounded-2xl p-5 h-52 animate-pulse bg-white/5"></div>
+            <div class="glass-card rounded-2xl p-5 h-52 animate-pulse bg-white/5"></div>
+            <div class="glass-card rounded-2xl p-5 h-52 animate-pulse bg-white/5 hidden lg:block"></div>
         </div>
 
-        <!-- Links Grid -->
+        <!-- Links & Games Grid -->
         <section id="linksGrid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></section>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden glass-panel rounded-2xl p-8 sm:p-12 text-center mt-4">
             <div id="emptyStateIcon" class="text-4xl mb-3">🔍</div>
-            <h3 id="emptyStateTitle" class="font-display text-lg font-bold text-white mb-1">Keine Links gefunden</h3>
+            <h3 id="emptyStateTitle" class="font-display text-lg font-bold text-white mb-1">Keine Beiträge gefunden</h3>
             <p id="emptyStateDesc" class="text-slate-400 text-sm mb-5">Versuche einen anderen Suchbegriff oder wähle eine andere Kategorie.</p>
-            <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold transition-all cursor-pointer">
+            <button id="resetFiltersBtn" type="button" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-sm font-semibold cursor-pointer">
                 Filter zurücksetzen
             </button>
         </div>
     </main>
 
     <footer class="max-w-6xl mx-auto px-4 py-8 text-center text-xs text-slate-500">
-        LinkDrop &copy; 2026 — Next-Gen Community Link-Hub.
+        LinkDrop &copy; 2026 — Community Link-Hub &amp; HTML5 Arcade.
     </footer>
 
-    <!-- Modal: Link eintragen / bearbeiten -->
+    <!-- Modal: Link / Spiel eintragen oder bearbeiten -->
     <div id="linkModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-lg p-5 sm:p-6 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h2 id="linkModalTitle" class="font-display text-lg sm:text-xl font-bold text-white">Neuen Link eintragen</h2>
+                <h2 id="linkModalTitle" class="font-display text-lg sm:text-xl font-bold text-white">Neuen Link / Spiel eintragen</h2>
                 <button id="closeLinkModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
@@ -476,34 +401,61 @@
                     <span id="formAuthorPreview" class="text-cyber-cyan font-semibold">@User</span>
                 </div>
 
-                <div>
-                    <label for="linkTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Titel *</label>
-                    <input id="linkTitle" type="text" required maxlength="60" placeholder="z. B. Mein neuer TikTok-Kanal"
-                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan">
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-black/45 border border-white/10">
+                    <button id="modeLinkBtn" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer">
+                        🔗 Normaler Link
+                    </button>
+                    <button id="modeGameBtn" type="button" class="py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer">
+                        🎮 HTML-Spiel (.html)
+                    </button>
                 </div>
 
                 <div>
+                    <label for="linkTitle" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Titel *</label>
+                    <input id="linkTitle" type="text" required maxlength="60" placeholder="z. B. Mein neues Game oder TikTok"
+                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan">
+                </div>
+
+                <div id="urlFieldWrapper">
                     <label for="linkUrl" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">URL (https://...) *</label>
                     <input id="linkUrl" type="url" required placeholder="https://www.tiktok.com/@deinname"
-                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan">
+                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan">
+                </div>
+
+                <div id="gameUploadWrapper" class="hidden">
+                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">HTML-Datei hochladen (.html / .htm, max. 1.5 MB) *</label>
+                    <label id="gameDropzone" for="gameFileInput" class="flex flex-col items-center justify-center gap-1.5 p-5 rounded-2xl border-2 border-dashed border-cyber-cyan/40 bg-cyber-cyan/5 hover:bg-cyber-cyan/10 transition-all cursor-pointer text-center">
+                        <span class="text-2xl">🎮</span>
+                        <span class="text-xs sm:text-sm font-semibold text-white">Datei auswählen oder hierher ziehen</span>
+                        <span class="text-[11px] text-slate-400">Einzelne .html / .htm Datei • max. 1.5 MB</span>
+                        <input id="gameFileInput" type="file" accept=".html,.htm" class="hidden">
+                    </label>
+                    <div id="gameFileInfo" class="hidden mt-2 px-3 py-2 rounded-xl bg-black/45 border border-cyber-cyan/30 flex items-center justify-between gap-2 text-xs">
+                        <span id="gameFileName" class="text-cyber-cyan font-semibold truncate">spiel.html</span>
+                        <div class="flex items-center gap-2 flex-shrink-0">
+                            <span id="gameFileSize" class="text-slate-400">0 KB</span>
+                            <button id="clearGameFileBtn" type="button" class="text-cyber-pink hover:underline font-semibold cursor-pointer">Entfernen</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
                         <label for="linkCategory" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Kategorie *</label>
-                        <select id="linkCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan cursor-pointer">
+                        <select id="linkCategory" required class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:outline-none focus:border-cyber-cyan cursor-pointer">
                             <option value="Website">🌐 Website</option>
                             <option value="TikTok">🎵 TikTok</option>
                             <option value="Instagram">📸 Instagram</option>
                             <option value="YouTube">▶️ YouTube</option>
                             <option value="Discord">💬 Discord</option>
+                            <option value="HTML Game">🎮 HTML Game</option>
                             <option value="Sonstiges">✨ Sonstiges</option>
                         </select>
                     </div>
                     <div>
                         <label for="linkTags" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Tags (kommagetrennt)</label>
                         <input id="linkTags" type="text" maxlength="80" placeholder="gaming, musik, promo"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan">
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan">
                     </div>
                 </div>
 
@@ -512,13 +464,13 @@
                         <label for="linkDescription" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Beschreibung *</label>
                         <span id="descCharCount" class="text-[11px] text-slate-400">0 / 160</span>
                     </div>
-                    <textarea id="linkDescription" required maxlength="160" rows="3" placeholder="Beschreibe kurz, warum man diesen Link besuchen sollte..."
-                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan resize-none"></textarea>
+                    <textarea id="linkDescription" required maxlength="160" rows="3" placeholder="Beschreibe kurz deinen Link oder dein Spiel..."
+                        class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan resize-none"></textarea>
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-2">
                     <button id="cancelLinkModalBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer">Abbrechen</button>
-                    <button id="saveLinkBtn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyber-cyan to-cyber-purple shadow-neon-cyan hover:opacity-95 cursor-pointer">Veröffentlichen</button>
+                    <button id="saveLinkBtn" type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-cyber-cyan to-cyber-purple shadow-neon-cyan cursor-pointer">Veröffentlichen</button>
                 </div>
             </form>
         </div>
@@ -526,7 +478,7 @@
 
     <!-- Modal: Auth -->
     <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl animate-fade-in">
+        <div class="glass-panel border border-white/15 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
                 <h2 class="font-display text-lg sm:text-xl font-bold text-white">Willkommen bei LinkDrop</h2>
                 <button id="closeAuthModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
@@ -567,7 +519,7 @@
                     <input id="registerPassword" type="password" required minlength="6" placeholder="••••••" class="w-full px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-cyber-cyan">
                 </div>
                 <div>
-                    <label for="registerNameStyle" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Namens-Schrift / Style</label>
+                    <label for="registerNameStyle" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1">Name-Style</label>
                     <select id="registerNameStyle" class="w-full px-3.5 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white text-sm focus:outline-none focus:border-cyber-cyan cursor-pointer"></select>
                     <div class="mt-2 px-3 py-2 rounded-xl bg-black/40 border border-white/10 flex items-center justify-between gap-2">
                         <span class="text-[11px] text-slate-400">Vorschau:</span>
@@ -583,16 +535,14 @@
     <div id="profileStyleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="glass-panel border border-cyber-cyan/35 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl animate-fade-in max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between mb-4">
-                <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
-                    <span>🎨</span><span>Profil &amp; Name-Style</span>
-                </h3>
+                <h3 class="font-display text-lg font-bold text-white">🎨 Profil &amp; Name-Style</h3>
                 <button id="closeProfileStyleBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
                 </button>
             </div>
             <form id="profileStyleForm" class="space-y-4">
                 <div class="p-4 rounded-2xl bg-black/45 border border-white/10 text-center">
-                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1.5">Live-Vorschau</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold mb-1">Live-Vorschau</p>
                     <p id="profileStylePreview" class="font-display text-2xl font-bold name-style-default truncate">@User</p>
                 </div>
                 <div>
@@ -625,7 +575,7 @@
         </div>
     </div>
 
-    <!-- Modal: Admin - Benutzer bearbeiten -->
+    <!-- Modal: Admin Benutzer bearbeiten -->
     <div id="adminEditUserModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="glass-panel border border-cyber-gold/40 rounded-2xl w-full max-w-md p-6 shadow-2xl animate-fade-in">
             <div class="flex items-center justify-between mb-4">
@@ -660,7 +610,7 @@
         </div>
     </div>
 
-    <!-- Modal: Admin - Benutzer löschen -->
+    <!-- Modal: Admin Benutzer löschen -->
     <div id="adminDeleteUserModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
         <div class="glass-panel border border-cyber-pink/40 rounded-2xl w-full max-w-sm p-6 shadow-2xl animate-fade-in">
             <div class="w-12 h-12 rounded-2xl bg-cyber-pink/15 text-cyber-pink flex items-center justify-center text-2xl mx-auto mb-3">⚠️</div>
@@ -677,6 +627,27 @@
         </div>
     </div>
 
+    <!-- Modal: Game-Player -->
+    <div id="gamePlayerModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-md">
+        <div id="gamePlayerContainer" class="glass-panel border border-cyber-cyan/40 rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in">
+            <div class="flex items-center justify-between gap-2 px-3 sm:px-4 py-3 border-b border-white/10 bg-[#080d1a]/95 flex-shrink-0">
+                <div class="min-w-0">
+                    <h3 id="gamePlayerTitle" class="font-display text-sm sm:text-base font-bold text-white truncate">🎮 HTML-Spiel</h3>
+                    <p id="gamePlayerAuthor" class="text-[11px] text-slate-400 truncate">@Creator</p>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+                    <button id="gameRestartBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold cursor-pointer">↻ Neu starten</button>
+                    <button id="gameFullscreenBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyber-cyan/15 hover:bg-cyber-cyan/25 border border-cyber-cyan/35 text-cyber-cyan text-xs font-semibold cursor-pointer">⛶ Vollbild</button>
+                    <button id="gameCloseBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-cyber-pink/15 hover:bg-cyber-pink/25 border border-cyber-pink/40 text-cyber-pink text-xs font-semibold cursor-pointer">✕ Schließen</button>
+                </div>
+            </div>
+            <div class="relative flex-1 bg-black">
+                <iframe id="gamePlayerIframe" title="HTML Game Player" class="w-full h-full border-0 bg-black"
+                    sandbox="allow-scripts allow-same-origin allow-pointer-lock" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
     <!-- Toast Container -->
     <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 z-[60] flex flex-col gap-2 pointer-events-none"></div>
 
@@ -685,10 +656,11 @@
             'use strict';
 
             const RTDB_URL = 'https://trinken-d1e80-default-rtdb.europe-west1.firebasedatabase.app';
-            const SESSION_KEY = 'linkdrop_rtdb_session_v3';
-            const LIKES_KEY = 'linkdrop_liked_ids_v3';
-            const POLL_INTERVAL_MS = 5000;
+            const SESSION_KEY = 'linkdrop_session_v4';
+            const LIKES_KEY = 'linkdrop_likes_v4';
+            const POLL_MS = 5000;
             const ADMIN_EMAIL = 'apoeinhornki@gmail.com';
+            const MAX_GAME_BYTES = 1.5 * 1024 * 1024;
 
             const CATEGORIES = [
                 { id: 'Alle', label: 'Alle', icon: '✨' },
@@ -697,6 +669,7 @@
                 { id: 'Instagram', label: 'Instagram', icon: '📸' },
                 { id: 'YouTube', label: 'YouTube', icon: '▶️' },
                 { id: 'Discord', label: 'Discord', icon: '💬' },
+                { id: 'HTML Game', label: 'HTML Game', icon: '🎮' },
                 { id: 'Sonstiges', label: 'Sonstiges', icon: '🔗' },
             ];
 
@@ -712,18 +685,64 @@
                 { id: 'matrix', label: 'Matrix-Grün', icon: '🟢', cls: 'name-style-matrix' },
             ];
 
+            // Sicher eingebettetes Demo-HTML-Spiel (Script-End-Tag escaped!)
+            const DEMO_GAME_HTML =
+                '<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8">' +
+                '<meta name="viewport" content="width=device-width,initial-scale=1.0,user-scalable=no">' +
+                '<style>body{margin:0;background:#05070e;color:#fff;font-family:system-ui,sans-serif;overflow:hidden;touch-action:none}' +
+                'canvas{display:block}#hud{position:fixed;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;font-weight:700;font-size:15px;pointer-events:none;text-shadow:0 0 10px #00f0ff}' +
+                '#msg{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,7,14,.86);text-align:center;gap:14px}' +
+                'button{padding:12px 24px;border:0;border-radius:12px;background:linear-gradient(90deg,#00f0ff,#8b5cf6);color:#000;font-weight:800;font-size:15px;cursor:pointer}</style>' +
+                '</head><body>' +
+                '<div id="hud"><span>Punkte: <b id="sc">0</b></span><span>Leben: <b id="lv">3</b></span></div>' +
+                '<div id="msg"><h2 style="margin:0;font-size:28px;color:#00f0ff">Game Over</h2><p id="fs" style="margin:0;color:#cbd5e1"></p><button onclick="restart()">Nochmal spielen</button></div>' +
+                '<canvas id="c"></canvas>' +
+                '<script>' +
+                'const c=document.getElementById("c"),x=c.getContext("2d"),sc=document.getElementById("sc"),lv=document.getElementById("lv"),msg=document.getElementById("msg"),fs=document.getElementById("fs");' +
+                'let W,H,p,orbs,score,lives,over,sp;' +
+                'function rs(){W=c.width=innerWidth;H=c.height=innerHeight;if(p)p.y=H-42;}addEventListener("resize",rs);rs();' +
+                'function restart(){score=0;lives=3;over=false;orbs=[];sp=0;p={x:W/2,y:H-42,w:96,h:14};sc.textContent=0;lv.textContent=3;msg.style.display="none";}restart();' +
+                'function move(px){p.x=Math.max(p.w/2,Math.min(W-p.w/2,px));}' +
+                'addEventListener("mousemove",e=>move(e.clientX));' +
+                'addEventListener("touchmove",e=>{if(e.touches[0])move(e.touches[0].clientX);},{passive:true});' +
+                'function loop(){x.fillStyle="rgba(5,7,14,0.32)";x.fillRect(0,0,W,H);' +
+                'if(!over){sp++;if(sp>28){sp=0;orbs.push({x:20+Math.random()*(W-40),y:-12,r:10+Math.random()*6,v:3+Math.random()*2.5+score*0.04,bad:Math.random()<0.22});}' +
+                'for(let i=orbs.length-1;i>=0;i--){const o=orbs[i];o.y+=o.v;x.beginPath();x.arc(o.x,o.y,o.r,0,Math.PI*2);x.fillStyle=o.bad?"#ff007f":"#00f0ff";x.shadowColor=x.fillStyle;x.shadowBlur=14;x.fill();x.shadowBlur=0;' +
+                'if(o.y+o.r>=p.y&&o.y-o.r<=p.y+p.h&&o.x>=p.x-p.w/2&&o.x<=p.x+p.w/2){if(o.bad){lives--;lv.textContent=lives;if(lives<=0){over=true;fs.textContent="Erreichte Punkte: "+score;msg.style.display="flex";}}else{score++;sc.textContent=score;}orbs.splice(i,1);}' +
+                'else if(o.y-o.r>H){if(!o.bad){lives--;lv.textContent=lives;if(lives<=0){over=true;fs.textContent="Erreichte Punkte: "+score;msg.style.display="flex";}}orbs.splice(i,1);}}' +
+                'x.fillStyle="#8b5cf6";x.shadowColor="#00f0ff";x.shadowBlur=16;x.fillRect(p.x-p.w/2,p.y,p.w,p.h);x.shadowBlur=0;}' +
+                'requestAnimationFrame(loop);}loop();' +
+                '<' + '/script></body></html>';
+
             const DEMO_LINKS = {
+                demo_game_1: {
+                    title: 'Neon Catch — Cyberpunk Mini-Game',
+                    url: '',
+                    category: 'HTML Game',
+                    description: 'Fange die leuchtenden Neon-Orbs mit Maus oder Finger! Sofort hier im Browser spielbar.',
+                    tags: ['game', 'arcade', 'neon'],
+                    authorId: 'demo_neon',
+                    authorName: 'NeonAdmin',
+                    authorNameStyle: 'cyber',
+                    isGame: true,
+                    htmlCode: DEMO_GAME_HTML,
+                    clicks: 312,
+                    likes: 88,
+                    featured: true,
+                    createdAt: Date.now() - 1000 * 60 * 60 * 2,
+                },
                 demo_1: {
                     title: 'NeonBeats Lo-Fi & Synthwave',
                     url: 'https://www.youtube.com',
                     category: 'YouTube',
-                    description: 'Entspannte Cyberpunk-Beats zum Programmieren, Zocken oder Lernen. Jeden Freitag ein neuer Mix!',
+                    description: 'Entspannte Cyberpunk-Beats zum Programmieren, Zocken oder Lernen.',
                     tags: ['musik', 'synthwave', 'coding'],
                     authorId: 'demo_synth',
                     authorName: 'SynthMaster_DE',
+                    authorNameStyle: 'rainbow',
                     clicks: 184,
                     likes: 52,
-                    featured: true,
+                    featured: false,
                     createdAt: Date.now() - 1000 * 60 * 60 * 4,
                 },
                 demo_2: {
@@ -734,23 +753,11 @@
                     tags: ['tech', 'ki', 'tutorials'],
                     authorId: 'demo_byte',
                     authorName: 'ByteQueen',
+                    authorNameStyle: 'neonpink',
                     clicks: 241,
                     likes: 69,
                     featured: false,
                     createdAt: Date.now() - 1000 * 60 * 60 * 11,
-                },
-                demo_3: {
-                    title: 'Devs & Creators Lounge',
-                    url: 'https://discord.com',
-                    category: 'Discord',
-                    description: 'Werde Teil unserer Community für Web-Entwicklung, Promo-Austausch und Feedback.',
-                    tags: ['community', 'dev', 'networking'],
-                    authorId: 'demo_neon',
-                    authorName: 'NeonAdmin',
-                    clicks: 97,
-                    likes: 28,
-                    featured: false,
-                    createdAt: Date.now() - 1000 * 60 * 60 * 26,
                 }
             };
 
@@ -758,151 +765,30 @@
             let allLinks = [];
             let allUsers = [];
             let activeCategory = 'Alle';
-            let activeView = 'all'; // 'all' | 'leaderboard' | 'mine' | 'admin_users'
+            let activeView = 'all';
             let searchQuery = '';
             let adminUserSearchQuery = '';
-            let sortBy = 'trend';
+            let sortBy = 'newest';
             let pendingDeleteId = null;
             let pendingDeleteUserKey = null;
             let openLinkModalAfterAuth = false;
             let pollTimer = null;
             let isInitialLoad = true;
             let demoSeeded = false;
+            let uploadMode = 'link';
+            let uploadedHtmlCode = '';
+            let activeGameCode = '';
+            let cssFullscreenActive = false;
 
             const $ = (id) => document.getElementById(id);
 
-            // Elemente
-            const logoHomeBtn = $('logoHomeBtn');
-            const openAddModalBtn = $('openAddModalBtn');
-            const headerLoginBtn = $('headerLoginBtn');
-            const headerUserArea = $('headerUserArea');
-            const userMenuBtn = $('userMenuBtn');
-            const userDropdown = $('userDropdown');
-            const userAvatar = $('userAvatar');
-            const userDisplayNameHeader = $('userDisplayNameHeader');
-            const headerAdminBadge = $('headerAdminBadge');
-            const dropdownAdminBadge = $('dropdownAdminBadge');
-            const dropdownUserName = $('dropdownUserName');
-            const dropdownUserEmail = $('dropdownUserEmail');
-            const dropdownAllLinksBtn = $('dropdownAllLinksBtn');
-            const dropdownMyLinksBtn = $('dropdownMyLinksBtn');
-            const dropdownProfileStyleBtn = $('dropdownProfileStyleBtn');
-            const dropdownLeaderboardBtn = $('dropdownLeaderboardBtn');
-            const dropdownAdminUsersBtn = $('dropdownAdminUsersBtn');
-            const logoutBtn = $('logoutBtn');
-
-            const statTotalLinks = $('statTotalLinks');
-            const statTotalClicks = $('statTotalClicks');
-            const statTotalLikes = $('statTotalLikes');
-            const statTotalCreators = $('statTotalCreators');
-
-            const tabAllLinks = $('tabAllLinks');
-            const tabLeaderboard = $('tabLeaderboard');
-            const tabMyLinks = $('tabMyLinks');
-            const tabAdminUsers = $('tabAdminUsers');
-            const myLinksBadge = $('myLinksBadge');
-            const adminUsersBadge = $('adminUsersBadge');
-
-            const spotlightSection = $('spotlightSection');
-            const filtersSection = $('filtersSection');
-            const searchInput = $('searchInput');
-            const sortSelect = $('sortSelect');
-            const categoryFilters = $('categoryFilters');
-            const resultsCount = $('resultsCount');
-            const clearSearchChip = $('clearSearchChip');
-
-            const leaderboardSection = $('leaderboardSection');
-            const leaderboardList = $('leaderboardList');
-            const adminUsersSection = $('adminUsersSection');
-            const adminStatsSummary = $('adminStatsSummary');
-            const adminUsersGrid = $('adminUsersGrid');
-            const adminUsersEmpty = $('adminUsersEmpty');
-            const adminUserSearchInput = $('adminUserSearchInput');
-
-            const loadingState = $('loadingState');
-            const linksGrid = $('linksGrid');
-            const emptyState = $('emptyState');
-            const emptyStateIcon = $('emptyStateIcon');
-            const emptyStateTitle = $('emptyStateTitle');
-            const emptyStateDesc = $('emptyStateDesc');
-            const resetFiltersBtn = $('resetFiltersBtn');
-
-            const linkModal = $('linkModal');
-            const linkModalTitle = $('linkModalTitle');
-            const closeLinkModalBtn = $('closeLinkModalBtn');
-            const cancelLinkModalBtn = $('cancelLinkModalBtn');
-            const linkForm = $('linkForm');
-            const editLinkId = $('editLinkId');
-            const formAuthorPreview = $('formAuthorPreview');
-            const linkTitle = $('linkTitle');
-            const linkUrl = $('linkUrl');
-            const linkCategory = $('linkCategory');
-            const linkTags = $('linkTags');
-            const linkDescription = $('linkDescription');
-            const descCharCount = $('descCharCount');
-            const saveLinkBtn = $('saveLinkBtn');
-
-            const authModal = $('authModal');
-            const closeAuthModalBtn = $('closeAuthModalBtn');
-            const authTabLogin = $('authTabLogin');
-            const authTabRegister = $('authTabRegister');
-            const authFeedback = $('authFeedback');
-            const loginForm = $('loginForm');
-            const loginEmail = $('loginEmail');
-            const loginPassword = $('loginPassword');
-            const loginSubmitBtn = $('loginSubmitBtn');
-            const registerForm = $('registerForm');
-            const registerName = $('registerName');
-            const registerEmail = $('registerEmail');
-            const registerPassword = $('registerPassword');
-            const registerNameStyle = $('registerNameStyle');
-            const registerNamePreview = $('registerNamePreview');
-            const registerSubmitBtn = $('registerSubmitBtn');
-
-            const profileStyleModal = $('profileStyleModal');
-            const closeProfileStyleBtn = $('closeProfileStyleBtn');
-            const cancelProfileStyleBtn = $('cancelProfileStyleBtn');
-            const profileStyleForm = $('profileStyleForm');
-            const profileStylePreview = $('profileStylePreview');
-            const profileDisplayNameInput = $('profileDisplayNameInput');
-            const profileSelectedStyle = $('profileSelectedStyle');
-            const profileStyleSwatches = $('profileStyleSwatches');
-            const saveProfileStyleBtn = $('saveProfileStyleBtn');
-
-            const deleteConfirmModal = $('deleteConfirmModal');
-            const deleteTargetTitle = $('deleteTargetTitle');
-            const cancelDeleteBtn = $('cancelDeleteBtn');
-            const confirmDeleteBtn = $('confirmDeleteBtn');
-
-            const adminEditUserModal = $('adminEditUserModal');
-            const closeAdminEditUserBtn = $('closeAdminEditUserBtn');
-            const cancelAdminEditUserBtn = $('cancelAdminEditUserBtn');
-            const adminEditUserForm = $('adminEditUserForm');
-            const adminEditUserKey = $('adminEditUserKey');
-            const adminEditUserEmail = $('adminEditUserEmail');
-            const adminEditUserName = $('adminEditUserName');
-            const adminEditUserStyle = $('adminEditUserStyle');
-            const adminEditUserStylePreview = $('adminEditUserStylePreview');
-            const saveAdminEditUserBtn = $('saveAdminEditUserBtn');
-
-            const adminDeleteUserModal = $('adminDeleteUserModal');
-            const adminDeleteUserLabel = $('adminDeleteUserLabel');
-            const adminDeleteUserLinksCheckbox = $('adminDeleteUserLinksCheckbox');
-            const cancelAdminDeleteUserBtn = $('cancelAdminDeleteUserBtn');
-            const confirmAdminDeleteUserBtn = $('confirmAdminDeleteUserBtn');
-
-            const toastContainer = $('toastContainer');
-
             // Helpers
             function isAdmin(user = currentUser) {
-                if (!user || !user.email) return false;
-                return String(user.email).trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
+                return Boolean(user && user.email && String(user.email).trim().toLowerCase() === ADMIN_EMAIL.toLowerCase());
             }
-
             function emailToKey(email) {
-                return String(email || '').trim().toLowerCase().replace(/[^a-zA-Z0-9]/g, '_');
+                return String(email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
             }
-
             function escapeHtml(str) {
                 return String(str ?? '')
                     .replace(/&/g, '&amp;')
@@ -911,117 +797,40 @@
                     .replace(/"/g, '&quot;')
                     .replace(/'/g, '&#39;');
             }
-
-            function isValidHttpUrl(value) {
+            function isValidHttpUrl(v) {
                 try {
-                    const url = new URL(value);
-                    return url.protocol === 'http:' || url.protocol === 'https:';
-                } catch {
-                    return false;
-                }
+                    const u = new URL(v);
+                    return u.protocol === 'http:' || u.protocol === 'https:';
+                } catch { return false; }
             }
-
             function extractDomain(urlStr) {
-                try {
-                    return new URL(urlStr).hostname.replace(/^www\./, '');
-                } catch {
-                    return '';
-                }
+                try { return new URL(urlStr).hostname.replace(/^www\./, ''); } catch { return ''; }
             }
-
             function normalizeTags(input) {
                 if (Array.isArray(input)) return input.map(t => String(t).replace(/^#/, '').trim().toLowerCase()).filter(Boolean).slice(0, 5);
                 if (typeof input === 'string') return input.split(',').map(t => t.replace(/^#/, '').trim().toLowerCase()).filter(Boolean).slice(0, 5);
                 return [];
             }
-
             function formatRelativeTime(ts) {
                 const n = Number(ts);
                 if (!n || Number.isNaN(n)) return 'Kürzlich';
                 const diff = Math.floor((Date.now() - n) / 1000);
                 if (diff < 60) return 'Gerade eben';
                 const m = Math.floor(diff / 60);
-                if (m < 60) return `vor ${m} Min.`;
+                if (m < 60) return 'vor ' + m + ' Min.';
                 const h = Math.floor(m / 60);
-                if (h < 24) return `vor ${h} Std.`;
+                if (h < 24) return 'vor ' + h + ' Std.';
                 const d = Math.floor(h / 24);
-                if (d < 30) return `vor ${d} T.`;
+                if (d < 30) return 'vor ' + d + ' T.';
                 return new Date(n).toLocaleDateString('de-DE');
             }
-
-            function getTrendScore(link) {
-                const clicks = Number(link.clicks) || 0;
-                const likes = Number(link.likes) || 0;
-                const ageHrs = Math.max(1, (Date.now() - (Number(link.createdAt) || Date.now())) / 3600000);
-                return (likes * 4 + clicks) / Math.pow(ageHrs + 2, 0.35) + (link.featured ? 500 : 0);
-            }
-
-            function getUserDisplayName(user) {
-                if (!user) return 'Gast';
-                return (user.displayName && String(user.displayName).trim()) || (user.email ? user.email.split('@')[0] : 'User');
-            }
-
-            function getNameStyleDef(styleId) {
-                return NAME_STYLES.find(s => s.id === styleId) || NAME_STYLES[0];
-            }
-
-            function getNameStyleClass(styleId) {
-                return getNameStyleDef(styleId).cls;
-            }
-
-            function resolveUserNameStyle(userKey, fallbackStyle = 'default') {
-                if (userKey) {
-                    const found = allUsers.find(u => u.key === userKey);
-                    if (found && found.nameStyle) return found.nameStyle;
-                }
-                return fallbackStyle || 'default';
-            }
-
-            function populateNameStyleSelect(selectEl) {
-                if (!selectEl) return;
-                selectEl.innerHTML = NAME_STYLES.map(s => `<option value="${escapeHtml(s.id)}">${s.icon} ${escapeHtml(s.label)}</option>`).join('');
-            }
-
-            function renderProfileStyleSwatches(selectedId) {
-                profileStyleSwatches.innerHTML = NAME_STYLES.map(s => {
-                    const isSelected = s.id === selectedId;
-                    return `
-                        <button type="button" data-style="${escapeHtml(s.id)}"
-                            class="style-swatch-btn px-2.5 py-2.5 rounded-xl border text-center transition-all cursor-pointer ${isSelected ? 'border-cyber-cyan bg-cyber-cyan/15 shadow-neon-cyan' : 'border-white/10 bg-black/40 hover:border-white/25'}">
-                            <span class="block text-sm font-bold truncate ${s.cls}">${s.icon} ${escapeHtml(s.label)}</span>
-                        </button>
-                    `;
-                }).join('');
-            }
-
-            function updateRegisterPreview() {
-                const name = (registerName.value || '').trim() || 'CyberCreator';
-                const styleId = registerNameStyle.value || 'default';
-                registerNamePreview.textContent = `@${name}`;
-                registerNamePreview.className = `text-sm font-bold truncate ${getNameStyleClass(styleId)}`;
-            }
-
-            function updateProfileStylePreview() {
-                const name = (profileDisplayNameInput.value || '').trim() || getUserDisplayName(currentUser);
-                const styleId = profileSelectedStyle.value || 'default';
-                profileStylePreview.textContent = `@${name}`;
-                profileStylePreview.className = `font-display text-2xl font-bold truncate ${getNameStyleClass(styleId)}`;
-            }
-
-            function updateAdminEditStylePreview() {
-                const name = (adminEditUserName.value || '').trim() || 'User';
-                const styleId = adminEditUserStyle.value || 'default';
-                adminEditUserStylePreview.textContent = `@${name}`;
-                adminEditUserStylePreview.className = `text-sm font-bold truncate ${getNameStyleClass(styleId)}`;
-            }
-
-            function getCategoryIcon(category) {
-                const f = CATEGORIES.find(c => c.id === category);
+            function getCategoryIcon(cat) {
+                const f = CATEGORIES.find(c => c.id === cat);
                 return f ? f.icon : '🔗';
             }
-
-            function getCategoryBadgeStyle(category) {
-                const styles = {
+            function getCategoryBadgeStyle(cat) {
+                const map = {
+                    'HTML Game': 'bg-cyber-cyan/15 text-cyber-cyan border-cyber-cyan/45',
                     Website: 'bg-sky-500/15 text-sky-300 border-sky-500/35',
                     TikTok: 'bg-cyber-pink/15 text-pink-300 border-cyber-pink/40',
                     Instagram: 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/35',
@@ -1029,35 +838,42 @@
                     Discord: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/35',
                     Sonstiges: 'bg-cyber-purple/15 text-purple-300 border-cyber-purple/35',
                 };
-                return styles[category] || styles.Sonstiges;
+                return map[cat] || map.Sonstiges;
             }
-
-            function getCategoryIcon(category) {
-                const f = CATEGORIES.find(c => c.id === category);
-                return f ? f.icon : '🔗';
+            function getNameStyleDef(id) {
+                return NAME_STYLES.find(s => s.id === id) || NAME_STYLES[0];
             }
-
+            function getNameStyleClass(id) {
+                return getNameStyleDef(id).cls;
+            }
+            function resolveUserNameStyle(userKey, fallback = 'default') {
+                if (userKey) {
+                    const u = allUsers.find(x => x.key === userKey);
+                    if (u && u.nameStyle) return u.nameStyle;
+                }
+                return fallback || 'default';
+            }
+            function getUserDisplayName(user) {
+                if (!user) return 'Gast';
+                return (user.displayName && String(user.displayName).trim()) || (user.email ? user.email.split('@')[0] : 'User');
+            }
             function getAvatarGradient(name) {
-                const gradients = [
-                    'from-cyber-cyan to-cyber-purple',
-                    'from-cyber-pink to-cyber-purple',
-                    'from-cyber-gold to-cyber-pink',
-                    'from-sky-400 to-indigo-500',
-                ];
-                const str = String(name || 'U');
+                const list = ['from-cyber-cyan to-cyber-purple', 'from-cyber-pink to-cyber-purple', 'from-cyber-gold to-cyber-pink', 'from-sky-400 to-indigo-500'];
                 let sum = 0;
-                for (let i = 0; i < str.length; i++) sum += str.charCodeAt(i);
-                return gradients[sum % gradients.length];
+                const s = String(name || 'U');
+                for (let i = 0; i < s.length; i++) sum += s.charCodeAt(i);
+                return list[sum % list.length];
             }
 
+            // SHA-256 Hashing mit reinem JS-Fallback für iOS Safari ohne crypto.subtle
             async function hashPassword(password) {
                 const input = String(password || '');
                 try {
                     if (window.crypto && window.crypto.subtle && typeof TextEncoder !== 'undefined') {
-                        const digest = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-                        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+                        const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
+                        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
                     }
-                } catch { /* Fallback */ }
+                } catch {}
                 let h1 = 0xdeadbeef ^ input.length;
                 let h2 = 0x41c6ce57 ^ input.length;
                 for (let i = 0; i < input.length; i++) {
@@ -1067,13 +883,12 @@
                 }
                 h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
                 h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-                return `fb_${(h2 >>> 0).toString(16).padStart(8, '0')}${(h1 >>> 0).toString(16).padStart(8, '0')}`;
+                return 'fb_' + (h2 >>> 0).toString(16).padStart(8, '0') + (h1 >>> 0).toString(16).padStart(8, '0');
             }
 
             function loadSession() {
                 try {
-                    const raw = localStorage.getItem(SESSION_KEY);
-                    const p = raw ? JSON.parse(raw) : null;
+                    const p = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
                     return p && p.uid && p.email ? p : null;
                 } catch { return null; }
             }
@@ -1081,28 +896,28 @@
             function clearSession() { try { localStorage.removeItem(SESSION_KEY); } catch {} }
             function getLikedIds() {
                 try {
-                    const arr = JSON.parse(localStorage.getItem(LIKES_KEY) || '[]');
-                    return Array.isArray(arr) ? arr : [];
+                    const a = JSON.parse(localStorage.getItem(LIKES_KEY) || '[]');
+                    return Array.isArray(a) ? a : [];
                 } catch { return []; }
             }
             function saveLikedIds(ids) { try { localStorage.setItem(LIKES_KEY, JSON.stringify(ids)); } catch {} }
 
-            function showToast(message, type = 'info') {
-                const toast = document.createElement('div');
+            function showToast(msg, type = 'info') {
                 const cls = {
                     success: 'border-cyber-cyan/45 text-cyber-cyan bg-[#081523]/95',
                     error: 'border-cyber-pink/50 text-cyber-pink bg-[#1e0b16]/95',
                     gold: 'border-cyber-gold/50 text-cyber-gold bg-[#1d1709]/95',
                     info: 'border-white/20 text-slate-200 bg-[#101627]/95',
                 };
-                toast.className = `pointer-events-auto glass-panel border ${cls[type] || cls.info} px-4 py-3 rounded-xl text-xs sm:text-sm font-medium shadow-2xl animate-fade-in`;
-                toast.textContent = message;
-                toastContainer.appendChild(toast);
+                const el = document.createElement('div');
+                el.className = 'pointer-events-auto glass-panel border ' + (cls[type] || cls.info) + ' px-4 py-3 rounded-xl text-xs sm:text-sm font-medium shadow-2xl animate-fade-in';
+                el.textContent = msg;
+                $('toastContainer').appendChild(el);
                 setTimeout(() => {
-                    toast.style.opacity = '0';
-                    toast.style.transition = 'opacity 0.25s ease';
-                    setTimeout(() => toast.remove(), 260);
-                }, 3100);
+                    el.style.opacity = '0';
+                    el.style.transition = 'opacity 0.25s ease';
+                    setTimeout(() => el.remove(), 260);
+                }, 3000);
             }
 
             function copyText(text) {
@@ -1121,93 +936,113 @@
             }
 
             async function rtdbRequest(path, method = 'GET', body = undefined) {
-                const options = { method, headers: { 'Content-Type': 'application/json' } };
-                if (body !== undefined) options.body = JSON.stringify(body);
-                const res = await fetch(`${RTDB_URL}${path}`, options);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const opts = { method, headers: { 'Content-Type': 'application/json' } };
+                if (body !== undefined) opts.body = JSON.stringify(body);
+                const res = await fetch(RTDB_URL + path, opts);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
                 const txt = await res.text();
                 return txt ? JSON.parse(txt) : null;
             }
 
+            // UI Name-Styles
+            function populateNameStyleSelect(el) {
+                if (!el) return;
+                el.innerHTML = NAME_STYLES.map(s => '<option value="' + escapeHtml(s.id) + '">' + s.icon + ' ' + escapeHtml(s.label) + '</option>').join('');
+            }
+            function renderProfileStyleSwatches(selectedId) {
+                $('profileStyleSwatches').innerHTML = NAME_STYLES.map(s => {
+                    const sel = s.id === selectedId;
+                    return '<button type="button" data-style="' + escapeHtml(s.id) + '" class="style-swatch-btn px-2.5 py-2.5 rounded-xl border text-center transition-all cursor-pointer ' +
+                        (sel ? 'border-cyber-cyan bg-cyber-cyan/15 shadow-neon-cyan' : 'border-white/10 bg-black/40 hover:border-white/25') + '">' +
+                        '<span class="block text-sm font-bold truncate ' + s.cls + '">' + s.icon + ' ' + escapeHtml(s.label) + '</span></button>';
+                }).join('');
+            }
+            function updateRegisterPreview() {
+                const n = ($('registerName').value || '').trim() || 'CyberCreator';
+                const s = $('registerNameStyle').value || 'default';
+                $('registerNamePreview').textContent = '@' + n;
+                $('registerNamePreview').className = 'text-sm font-bold truncate ' + getNameStyleClass(s);
+            }
+            function updateProfileStylePreview() {
+                const n = ($('profileDisplayNameInput').value || '').trim() || getUserDisplayName(currentUser);
+                const s = $('profileSelectedStyle').value || 'default';
+                $('profileStylePreview').textContent = '@' + n;
+                $('profileStylePreview').className = 'font-display text-2xl font-bold truncate ' + getNameStyleClass(s);
+            }
+            function updateAdminEditStylePreview() {
+                const n = ($('adminEditUserName').value || '').trim() || 'User';
+                const s = $('adminEditUserStyle').value || 'default';
+                $('adminEditUserStylePreview').textContent = '@' + n;
+                $('adminEditUserStylePreview').className = 'text-sm font-bold truncate ' + getNameStyleClass(s);
+            }
+
+            // Render-Funktionen
             function updateStats() {
-                const totalClicks = allLinks.reduce((s, l) => s + (Number(l.clicks) || 0), 0);
-                const totalLikes = allLinks.reduce((s, l) => s + (Number(l.likes) || 0), 0);
-                const creatorSet = new Set(allLinks.map(l => l.authorName || l.authorId).filter(Boolean));
-                const creatorCount = Math.max(creatorSet.size, allUsers.length);
-
-                statTotalLinks.textContent = String(allLinks.length);
-                statTotalClicks.textContent = totalClicks.toLocaleString('de-DE');
-                statTotalLikes.textContent = totalLikes.toLocaleString('de-DE');
-                statTotalCreators.textContent = String(creatorCount);
-
+                const clicks = allLinks.reduce((s, l) => s + (Number(l.clicks) || 0), 0);
+                const likes = allLinks.reduce((s, l) => s + (Number(l.likes) || 0), 0);
+                const creators = Math.max(new Set(allLinks.map(l => l.authorName || l.authorId).filter(Boolean)).size, allUsers.length);
+                $('statTotalLinks').textContent = String(allLinks.length);
+                $('statTotalClicks').textContent = clicks.toLocaleString('de-DE');
+                $('statTotalLikes').textContent = likes.toLocaleString('de-DE');
+                $('statTotalCreators').textContent = String(creators);
                 if (isAdmin()) {
-                    const bannedCount = allUsers.filter(u => u.banned === true).length;
-                    adminStatsSummary.textContent = `${allUsers.length} Nutzer • ${allLinks.length} Links • ${totalClicks.toLocaleString('de-DE')} Klicks • ${totalLikes.toLocaleString('de-DE')} Likes • ${bannedCount} gesperrt`;
+                    const banned = allUsers.filter(u => u.banned === true).length;
+                    $('adminStatsSummary').textContent = allUsers.length + ' Nutzer • ' + allLinks.length + ' Beiträge • ' + banned + ' gesperrt';
                 }
             }
 
             function renderCategoryFilters() {
-                categoryFilters.innerHTML = CATEGORIES.map(cat => {
-                    const active = activeCategory === cat.id;
-                    const cls = active
+                $('categoryFilters').innerHTML = CATEGORIES.map(c => {
+                    const act = activeCategory === c.id;
+                    const cls = act
                         ? 'bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-neon-cyan border-transparent'
                         : 'bg-white/5 text-slate-300 border-white/10 hover:bg-white/10 hover:text-white';
-                    return `<button type="button" data-category="${escapeHtml(cat.id)}" class="category-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ${cls}"><span class="mr-1">${cat.icon}</span>${escapeHtml(cat.label)}</button>`;
+                    return '<button type="button" data-category="' + escapeHtml(c.id) + '" class="category-pill flex-shrink-0 px-3.5 py-1.5 rounded-xl border text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap ' + cls + '">' + c.icon + ' ' + escapeHtml(c.label) + '</button>';
                 }).join('');
             }
 
             function renderSpotlight() {
+                const box = $('spotlightSection');
                 if (activeView !== 'all' || searchQuery.trim() || activeCategory !== 'Alle' || allLinks.length === 0) {
-                    spotlightSection.classList.add('hidden');
+                    box.classList.add('hidden');
                     return;
                 }
                 const pinned = allLinks.find(l => l.featured === true);
-                const top = pinned || [...allLinks].sort((a, b) => getTrendScore(b) - getTrendScore(a))[0];
-                if (!top) {
-                    spotlightSection.classList.add('hidden');
-                    return;
-                }
+                const top = pinned || [...allLinks].sort((a, b) => ((Number(b.likes) || 0) * 3 + (Number(b.clicks) || 0)) - ((Number(a.likes) || 0) * 3 + (Number(a.clicks) || 0)))[0];
+                if (!top) { box.classList.add('hidden'); return; }
+                const isGame = Boolean(top.isGame || top.htmlCode);
                 const safeTitle = escapeHtml(top.title || 'Highlight');
                 const safeDesc = escapeHtml(top.description || '');
-                const safeUrl = isValidHttpUrl(top.url) ? escapeHtml(top.url) : '#';
-                const domain = escapeHtml(extractDomain(top.url));
                 const safeAuthor = escapeHtml(top.authorName || 'Creator');
-                const authorStyleCls = getNameStyleClass(resolveUserNameStyle(top.authorId || top.createdBy, top.authorNameStyle));
-                const clicks = Number(top.clicks) || 0;
-                const likes = Number(top.likes) || 0;
+                const styleCls = getNameStyleClass(resolveUserNameStyle(top.authorId || top.createdBy, top.authorNameStyle));
+                const safeUrl = isValidHttpUrl(top.url) ? escapeHtml(top.url) : '#';
+                const domain = isGame ? '' : escapeHtml(extractDomain(top.url));
 
-                spotlightSection.innerHTML = `
-                    <div class="glass-card glass-card-featured rounded-2xl p-5 sm:p-6 shadow-neon-gold">
-                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                            <div class="space-y-2 max-w-2xl">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/45">
-                                        ${top.featured ? '⭐ Angepinnt / Featured' : '🔥 Trending Spotlight'}
-                                    </span>
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ${getCategoryBadgeStyle(top.category)}">
-                                        ${getCategoryIcon(top.category)} ${escapeHtml(top.category || 'Sonstiges')}
-                                    </span>
-                                    ${domain ? `<span class="text-[11px] text-slate-400">🔗 ${domain}</span>` : ''}
-                                </div>
-                                <h2 class="font-display text-xl sm:text-2xl font-bold text-white">${safeTitle}</h2>
-                                <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">${safeDesc}</p>
-                                <div class="flex flex-wrap items-center gap-3 text-xs pt-1">
-                                    <span class="font-semibold ${authorStyleCls}">@${safeAuthor}</span>
-                                    <span class="text-cyber-cyan font-semibold">👁️ ${clicks} Klicks</span>
-                                    <span class="text-cyber-pink font-semibold">❤️ ${likes} Likes</span>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-2 flex-shrink-0">
-                                <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-id="${escapeHtml(top.id)}"
-                                    class="open-link-btn px-5 py-3 rounded-xl bg-gradient-to-r from-cyber-gold to-amber-500 text-black font-bold text-xs sm:text-sm shadow-neon-gold hover:opacity-95 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer">
-                                    <span>Jetzt entdecken</span>
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                `;
-                spotlightSection.classList.remove('hidden');
+                box.innerHTML =
+                    '<div class="glass-card glass-card-featured rounded-2xl p-5 sm:p-6 shadow-neon-gold">' +
+                        '<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">' +
+                            '<div class="space-y-2 max-w-2xl">' +
+                                '<div class="flex flex-wrap items-center gap-2">' +
+                                    '<span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/45">' + (top.featured ? '⭐ Featured' : '🔥 Trending') + '</span>' +
+                                    '<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold border ' + getCategoryBadgeStyle(top.category) + '">' + getCategoryIcon(top.category) + ' ' + escapeHtml(top.category || 'Sonstiges') + '</span>' +
+                                    (domain ? '<span class="text-[11px] text-slate-400">🔗 ' + domain + '</span>' : '') +
+                                '</div>' +
+                                '<h2 class="font-display text-xl sm:text-2xl font-bold text-white">' + safeTitle + '</h2>' +
+                                '<p class="text-slate-300 text-xs sm:text-sm">' + safeDesc + '</p>' +
+                                '<div class="flex flex-wrap items-center gap-3 text-xs pt-1">' +
+                                    '<span class="font-semibold ' + styleCls + '">@' + safeAuthor + '</span>' +
+                                    '<span class="text-cyber-cyan font-semibold">👁️ ' + (Number(top.clicks) || 0) + '</span>' +
+                                    '<span class="text-cyber-pink font-semibold">❤️ ' + (Number(top.likes) || 0) + '</span>' +
+                                '</div>' +
+                            '</div>' +
+                            '<div class="flex-shrink-0">' +
+                                (isGame
+                                    ? '<button type="button" data-id="' + escapeHtml(top.id) + '" class="play-game-btn px-5 py-3 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white font-bold text-xs sm:text-sm shadow-neon-cyan cursor-pointer">🎮 Jetzt spielen</button>'
+                                    : '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" data-id="' + escapeHtml(top.id) + '" class="open-link-btn inline-block px-5 py-3 rounded-xl bg-gradient-to-r from-cyber-gold to-amber-500 text-black font-bold text-xs sm:text-sm shadow-neon-gold cursor-pointer">Jetzt entdecken ↗</a>') +
+                            '</div>' +
+                        '</div>' +
+                    '</div>';
+                box.classList.remove('hidden');
             }
 
             function renderLeaderboard() {
@@ -1215,136 +1050,105 @@
                 for (const l of allLinks) {
                     const key = l.authorId || l.authorName || 'unknown';
                     const name = l.authorName || 'Creator';
-                    const nameStyle = resolveUserNameStyle(l.authorId || l.createdBy, l.authorNameStyle);
-                    if (!map.has(key)) map.set(key, { name, nameStyle, links: 0, clicks: 0, likes: 0 });
-                    const entry = map.get(key);
-                    entry.nameStyle = nameStyle;
-                    entry.links += 1;
-                    entry.clicks += Number(l.clicks) || 0;
-                    entry.likes += Number(l.likes) || 0;
+                    const style = resolveUserNameStyle(l.authorId || l.createdBy, l.authorNameStyle);
+                    if (!map.has(key)) map.set(key, { name, style, links: 0, clicks: 0, likes: 0 });
+                    const e = map.get(key);
+                    e.style = style;
+                    e.links += 1;
+                    e.clicks += Number(l.clicks) || 0;
+                    e.likes += Number(l.likes) || 0;
                 }
-                const ranked = Array.from(map.values())
-                    .sort((a, b) => (b.likes * 3 + b.clicks) - (a.likes * 3 + a.clicks))
-                    .slice(0, 10);
-
-                resultsCount.textContent = `Top ${ranked.length} Creator`;
+                const ranked = Array.from(map.values()).sort((a, b) => (b.likes * 3 + b.clicks) - (a.likes * 3 + a.clicks)).slice(0, 10);
+                $('resultsCount').textContent = 'Top ' + ranked.length + ' Creator';
                 if (ranked.length === 0) {
-                    leaderboardList.innerHTML = `<div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm col-span-full">Noch keine Creator-Daten vorhanden.</div>`;
+                    $('leaderboardList').innerHTML = '<div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm col-span-full">Noch keine Daten vorhanden.</div>';
                     return;
                 }
-                leaderboardList.innerHTML = ranked.map((c, idx) => {
-                    const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
-                    const borderCls = idx === 0 ? 'border-cyber-gold/50 shadow-neon-gold' : idx === 1 ? 'border-slate-300/40' : idx === 2 ? 'border-amber-600/40' : '';
-                    const safeName = escapeHtml(c.name);
-                    const nameStyleCls = getNameStyleClass(c.nameStyle);
-                    return `
-                        <div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 ${borderCls}">
-                            <div class="flex items-center gap-3 min-w-0">
-                                <span class="w-8 text-center font-display font-bold text-lg text-cyber-gold flex-shrink-0">${medal}</span>
-                                <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${getAvatarGradient(c.name)} text-black font-bold text-sm flex items-center justify-center uppercase flex-shrink-0">
-                                    ${safeName.charAt(0)}
-                                </div>
-                                <div class="min-w-0">
-                                    <p class="font-display font-bold truncate ${nameStyleCls}">@${safeName}</p>
-                                    <p class="text-xs text-slate-400">${c.links} ${c.links === 1 ? 'Beitrag' : 'Beiträge'}</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-3 text-xs font-semibold flex-shrink-0">
-                                <span class="text-cyber-pink">❤️ ${c.likes}</span>
-                                <span class="text-cyber-cyan">👁️ ${c.clicks}</span>
-                            </div>
-                        </div>
-                    `;
+                $('leaderboardList').innerHTML = ranked.map((c, i) => {
+                    const medal = i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '#' + (i + 1);
+                    const bdr = i === 0 ? 'border-cyber-gold/50' : i === 1 ? 'border-slate-300/40' : i === 2 ? 'border-amber-600/40' : '';
+                    return '<div class="glass-card rounded-2xl p-4 flex items-center justify-between gap-3 ' + bdr + '">' +
+                        '<div class="flex items-center gap-3 min-w-0">' +
+                            '<span class="w-8 text-center font-display font-bold text-lg text-cyber-gold flex-shrink-0">' + medal + '</span>' +
+                            '<div class="w-10 h-10 rounded-xl bg-gradient-to-br ' + getAvatarGradient(c.name) + ' text-black font-bold text-sm flex items-center justify-center uppercase flex-shrink-0">' + escapeHtml(c.name.charAt(0)) + '</div>' +
+                            '<div class="min-w-0"><p class="font-display font-bold truncate ' + getNameStyleClass(c.style) + '">@' + escapeHtml(c.name) + '</p><p class="text-xs text-slate-400">' + c.links + ' Beiträge</p></div>' +
+                        '</div>' +
+                        '<div class="flex items-center gap-3 text-xs font-semibold flex-shrink-0"><span class="text-cyber-pink">❤️ ' + c.likes + '</span><span class="text-cyber-cyan">👁️ ' + c.clicks + '</span></div>' +
+                    '</div>';
                 }).join('');
             }
 
             function renderAdminUsers() {
                 if (!isAdmin()) return;
                 const q = adminUserSearchQuery.toLowerCase().trim();
-                const filtered = allUsers.filter(u => {
-                    if (!q) return true;
-                    return String(u.displayName || '').toLowerCase().includes(q) || String(u.email || '').toLowerCase().includes(q);
-                }).sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
-
-                resultsCount.textContent = `${filtered.length} Benutzer gefunden`;
+                const filtered = allUsers.filter(u => !q || String(u.displayName || '').toLowerCase().includes(q) || String(u.email || '').toLowerCase().includes(q))
+                    .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+                $('resultsCount').textContent = filtered.length + ' Benutzer gefunden';
                 if (filtered.length === 0) {
-                    adminUsersGrid.classList.add('hidden');
-                    adminUsersEmpty.classList.remove('hidden');
+                    $('adminUsersGrid').classList.add('hidden');
+                    $('adminUsersEmpty').classList.remove('hidden');
                     return;
                 }
-                adminUsersEmpty.classList.add('hidden');
-                adminUsersGrid.classList.remove('hidden');
-                adminUsersGrid.innerHTML = filtered.map(u => {
+                $('adminUsersEmpty').classList.add('hidden');
+                $('adminUsersGrid').classList.remove('hidden');
+                $('adminUsersGrid').innerHTML = filtered.map(u => {
                     const name = u.displayName || (u.email ? u.email.split('@')[0] : 'Unbekannt');
                     const safeName = escapeHtml(name);
                     const safeEmail = escapeHtml(u.email || '-');
                     const styleDef = getNameStyleDef(u.nameStyle);
-                    const isTargetAdmin = String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL;
+                    const targetAdmin = String(u.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
                     const banned = Boolean(u.banned);
                     const posts = allLinks.filter(l => l.authorId === u.key || l.createdBy === u.key).length;
                     const reg = u.createdAt ? new Date(Number(u.createdAt)).toLocaleDateString('de-DE') : 'Unbekannt';
-                    return `
-                        <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ${banned ? 'border-cyber-pink/40' : ''}">
-                            <div class="space-y-3">
-                                <div class="flex items-start justify-between gap-2">
-                                    <div class="flex items-center gap-3 min-w-0">
-                                        <div class="w-10 h-10 rounded-xl ${isTargetAdmin ? 'bg-cyber-gold text-black' : `bg-gradient-to-br ${getAvatarGradient(name)} text-black`} font-bold text-sm flex items-center justify-center uppercase flex-shrink-0">${safeName.charAt(0)}</div>
-                                        <div class="min-w-0">
-                                            <h4 class="font-display font-bold text-base truncate ${styleDef.cls}">${safeName}</h4>
-                                            <p class="text-xs text-slate-400 truncate">${safeEmail}</p>
-                                        </div>
-                                    </div>
-                                    ${isTargetAdmin
-                                        ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/40 uppercase">Admin</span>`
-                                        : banned
-                                            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-pink/20 text-cyber-pink border border-cyber-pink/40 uppercase">Gesperrt</span>`
-                                            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-slate-300 border border-white/15 uppercase">Aktiv</span>`}
-                                </div>
-                                <div class="grid grid-cols-2 gap-2 text-xs">
-                                    <div class="p-2.5 rounded-xl bg-black/30 border border-white/5"><p class="text-slate-500">Beiträge</p><p class="text-white font-semibold mt-0.5">${posts}</p></div>
-                                    <div class="p-2.5 rounded-xl bg-black/30 border border-white/5"><p class="text-slate-500">Style</p><p class="text-white font-semibold mt-0.5 truncate">${styleDef.icon} ${escapeHtml(styleDef.label)}</p></div>
-                                </div>
-                            </div>
-                            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">
-                                <button type="button" data-key="${escapeHtml(u.key)}" class="admin-edit-user-btn flex-1 py-2 px-3 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/30 text-cyber-cyan text-xs font-semibold cursor-pointer">✏️ Name &amp; Style</button>
-                                ${!isTargetAdmin ? `
-                                <button type="button" data-key="${escapeHtml(u.key)}" data-banned="${banned}" class="admin-ban-user-btn flex-1 py-2 px-3 rounded-xl ${banned ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300' : 'bg-cyber-gold/10 border-cyber-gold/30 text-cyber-gold'} border text-xs font-semibold cursor-pointer">${banned ? '🔓 Entsperren' : '🚫 Sperren'}</button>
-                                <button type="button" data-key="${escapeHtml(u.key)}" data-label="${safeName} (${safeEmail})" class="admin-delete-user-btn py-2 px-3 rounded-xl bg-cyber-pink/10 hover:bg-cyber-pink/20 border border-cyber-pink/30 text-cyber-pink text-xs font-semibold cursor-pointer">🗑️</button>` : ''}
-                            </div>
-                        </article>
-                    `;
+                    return '<article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 ' + (banned ? 'border-cyber-pink/40' : '') + '">' +
+                        '<div class="space-y-3">' +
+                            '<div class="flex items-start justify-between gap-2">' +
+                                '<div class="flex items-center gap-3 min-w-0">' +
+                                    '<div class="w-10 h-10 rounded-xl ' + (targetAdmin ? 'bg-cyber-gold text-black' : 'bg-gradient-to-br ' + getAvatarGradient(name) + ' text-black') + ' font-bold text-sm flex items-center justify-center uppercase flex-shrink-0">' + safeName.charAt(0) + '</div>' +
+                                    '<div class="min-w-0"><h4 class="font-display font-bold text-base truncate ' + styleDef.cls + '">' + safeName + '</h4><p class="text-xs text-slate-400 truncate">' + safeEmail + '</p></div>' +
+                                '</div>' +
+                                (targetAdmin
+                                    ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/40 uppercase">Admin</span>'
+                                    : banned
+                                        ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-pink/20 text-cyber-pink border border-cyber-pink/40 uppercase">Gesperrt</span>'
+                                        : '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-white/10 text-slate-300 border border-white/15 uppercase">Aktiv</span>') +
+                            '</div>' +
+                            '<div class="grid grid-cols-3 gap-2 text-xs">' +
+                                '<div class="p-2 rounded-xl bg-black/30 border border-white/5"><p class="text-slate-500">Beiträge</p><p class="text-white font-semibold mt-0.5">' + posts + '</p></div>' +
+                                '<div class="p-2 rounded-xl bg-black/30 border border-white/5"><p class="text-slate-500">Seit</p><p class="text-white font-semibold mt-0.5 truncate">' + escapeHtml(reg) + '</p></div>' +
+                                '<div class="p-2 rounded-xl bg-black/30 border border-white/5"><p class="text-slate-500">Style</p><p class="text-white font-semibold mt-0.5 truncate">' + styleDef.icon + '</p></div>' +
+                            '</div>' +
+                        '</div>' +
+                        '<div class="flex flex-wrap items-center gap-2 pt-2 border-t border-white/10">' +
+                            '<button type="button" data-key="' + escapeHtml(u.key) + '" class="admin-edit-user-btn flex-1 py-2 px-3 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/30 text-cyber-cyan text-xs font-semibold cursor-pointer">✏️ Name &amp; Style</button>' +
+                            (!targetAdmin
+                                ? '<button type="button" data-key="' + escapeHtml(u.key) + '" data-banned="' + banned + '" class="admin-ban-user-btn flex-1 py-2 px-3 rounded-xl ' + (banned ? 'bg-cyan-500/15 border-cyan-500/30 text-cyan-300' : 'bg-cyber-gold/10 border-cyber-gold/30 text-cyber-gold') + ' border text-xs font-semibold cursor-pointer">' + (banned ? '🔓 Entsperren' : '🚫 Sperren') + '</button>' +
+                                  '<button type="button" data-key="' + escapeHtml(u.key) + '" data-label="' + safeName + ' (' + safeEmail + ')" class="admin-delete-user-btn py-2 px-3 rounded-xl bg-cyber-pink/10 hover:bg-cyber-pink/20 border border-cyber-pink/30 text-cyber-pink text-xs font-semibold cursor-pointer">🗑️</button>'
+                                : '') +
+                        '</div>' +
+                    '</article>';
                 }).join('');
             }
 
             function renderLinks() {
                 updateStats();
                 if (currentUser) {
-                    myLinksBadge.textContent = String(allLinks.filter(l => l.authorId === currentUser.uid || l.createdBy === currentUser.uid).length);
+                    $('myLinksBadge').textContent = String(allLinks.filter(l => l.authorId === currentUser.uid || l.createdBy === currentUser.uid).length);
                 }
-
                 renderSpotlight();
-
-                if (activeView === 'leaderboard') {
-                    renderLeaderboard();
-                    return;
-                }
-                if (activeView === 'admin_users' && isAdmin()) {
-                    renderAdminUsers();
-                    return;
-                }
+                if (activeView === 'leaderboard') { renderLeaderboard(); return; }
+                if (activeView === 'admin_users' && isAdmin()) { renderAdminUsers(); return; }
 
                 const q = searchQuery.toLowerCase().trim();
-                const hasFilter = Boolean(q || activeCategory !== 'Alle');
-                clearSearchChip.classList.toggle('hidden', !hasFilter);
+                $('clearSearchChip').classList.toggle('hidden', !(q || activeCategory !== 'Alle'));
 
                 const filtered = allLinks.filter(item => {
                     if (activeView === 'mine' && currentUser && item.authorId !== currentUser.uid && item.createdBy !== currentUser.uid) return false;
                     if (activeCategory !== 'Alle' && item.category !== activeCategory) return false;
                     if (q) {
                         const cleanQ = q.replace(/^#/, '');
-                        const tagsStr = normalizeTags(item.tags).join(' ');
-                        const hay = `${item.title || ''} ${item.description || ''} ${item.authorName || ''} ${item.category || ''} ${tagsStr}`.toLowerCase();
-                        return hay.includes(cleanQ);
+                        const hay = (item.title || '') + ' ' + (item.description || '') + ' ' + (item.authorName || '') + ' ' + (item.category || '') + ' ' + normalizeTags(item.tags).join(' ');
+                        return hay.toLowerCase().includes(cleanQ);
                     }
                     return true;
                 });
@@ -1354,104 +1158,110 @@
                     if (!a.featured && b.featured) return 1;
                     if (sortBy === 'clicks') return (Number(b.clicks) || 0) - (Number(a.clicks) || 0);
                     if (sortBy === 'likes') return (Number(b.likes) || 0) - (Number(a.likes) || 0);
-                    if (sortBy === 'newest') return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
-                    return getTrendScore(b) - getTrendScore(a);
+                    return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
                 });
 
-                resultsCount.textContent = `${filtered.length} ${filtered.length === 1 ? 'Beitrag' : 'Beiträge'} gefunden`;
+                $('resultsCount').textContent = filtered.length + ' ' + (filtered.length === 1 ? 'Beitrag' : 'Beiträge') + ' gefunden';
                 if (isInitialLoad) return;
 
                 if (filtered.length === 0) {
-                    linksGrid.classList.add('hidden');
-                    emptyState.classList.remove('hidden');
-                    emptyStateIcon.textContent = activeView === 'mine' ? '📂' : '🔍';
-                    emptyStateTitle.textContent = activeView === 'mine' ? 'Noch keine eigenen Beiträge' : 'Keine Links gefunden';
-                    emptyStateDesc.textContent = activeView === 'mine' ? 'Klicke oben auf „Link eintragen“, um deinen ersten Link zu posten.' : 'Versuche einen anderen Suchbegriff oder wähle eine andere Kategorie.';
+                    $('linksGrid').classList.add('hidden');
+                    $('emptyState').classList.remove('hidden');
+                    $('emptyStateIcon').textContent = activeView === 'mine' ? '📂' : '🔍';
+                    $('emptyStateTitle').textContent = activeView === 'mine' ? 'Noch keine eigenen Beiträge' : 'Keine Beiträge gefunden';
+                    $('emptyStateDesc').textContent = activeView === 'mine' ? 'Klicke oben auf „Link / Spiel eintragen“, um loszulegen.' : 'Versuche einen anderen Suchbegriff oder wähle eine andere Kategorie.';
                     return;
                 }
 
-                emptyState.classList.add('hidden');
-                linksGrid.classList.remove('hidden');
+                $('emptyState').classList.add('hidden');
+                $('linksGrid').classList.remove('hidden');
                 const likedIds = getLikedIds();
+                const adminUser = isAdmin();
 
-                linksGrid.innerHTML = filtered.map(link => {
+                $('linksGrid').innerHTML = filtered.map(link => {
+                    const isGame = Boolean(link.isGame || link.htmlCode);
                     const safeTitle = escapeHtml(link.title || 'Ohne Titel');
                     const safeDesc = escapeHtml(link.description || '');
                     const safeAuthor = escapeHtml(link.authorName || 'Creator');
                     const authorStyleCls = getNameStyleClass(resolveUserNameStyle(link.authorId || link.createdBy, link.authorNameStyle));
                     const safeUrl = isValidHttpUrl(link.url) ? escapeHtml(link.url) : '#';
-                    const domain = escapeHtml(extractDomain(link.url));
+                    const domain = isGame ? '' : escapeHtml(extractDomain(link.url));
                     const tags = normalizeTags(link.tags);
                     const clicks = Number(link.clicks) || 0;
                     const likes = Number(link.likes) || 0;
                     const isLiked = likedIds.includes(link.id);
                     const isOwner = Boolean(currentUser && (link.authorId === currentUser.uid || link.createdBy === currentUser.uid));
-                    const canManage = isOwner || isAdmin();
-                    const adminUser = isAdmin();
+                    const canManage = isOwner || adminUser;
 
-                    return `
-                        <article class="glass-card ${link.featured ? 'glass-card-featured' : ''} rounded-2xl p-5 flex flex-col justify-between gap-4 animate-fade-in">
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between gap-2">
-                                    <div class="flex items-center gap-1.5 flex-wrap">
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${getCategoryBadgeStyle(link.category)}">
-                                            ${getCategoryIcon(link.category)} ${escapeHtml(link.category || 'Sonstiges')}
-                                        </span>
-                                        ${link.featured ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/40 uppercase">⭐ Pin</span>` : ''}
-                                    </div>
-                                    <span class="text-[11px] text-slate-400 flex-shrink-0">${formatRelativeTime(link.createdAt)}</span>
-                                </div>
-
-                                <div>
-                                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-id="${escapeHtml(link.id)}" class="open-link-btn font-display font-bold text-white hover:text-cyber-cyan transition-colors text-base sm:text-lg leading-snug break-words block">${safeTitle}</a>
-                                    ${domain ? `<p class="text-[11px] text-cyber-cyan/80 mt-0.5 truncate">🔗 ${domain}</p>` : ''}
-                                    <p class="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed break-words">${safeDesc}</p>
-                                </div>
-
-                                ${tags.length > 0 ? `
-                                <div class="flex flex-wrap gap-1.5">
-                                    ${tags.map(t => `<button type="button" data-tag="${escapeHtml(t)}" class="tag-chip px-2 py-0.5 rounded-md text-[11px] bg-white/5 hover:bg-cyber-cyan/20 border border-white/10 hover:border-cyber-cyan/40 text-slate-300 hover:text-cyber-cyan transition-colors cursor-pointer">#${escapeHtml(t)}</button>`).join('')}
-                                </div>` : ''}
-                            </div>
-
-                            <div class="space-y-3">
-                                <div class="flex items-center justify-between text-xs pt-2 border-t border-white/5">
-                                    <div class="flex items-center gap-2 min-w-0">
-                                        <div class="w-6 h-6 rounded-md bg-gradient-to-br ${getAvatarGradient(link.authorName)} text-black font-bold text-[11px] flex items-center justify-center uppercase flex-shrink-0">${safeAuthor.charAt(0)}</div>
-                                        <span class="font-semibold truncate ${authorStyleCls}">@${safeAuthor}</span>
-                                    </div>
-                                    <span class="text-cyber-cyan font-semibold flex-shrink-0">👁️ ${clicks}</span>
-                                </div>
-
-                                <div class="flex items-center gap-1.5">
-                                    <a href="${safeUrl}" target="_blank" rel="noopener noreferrer" data-id="${escapeHtml(link.id)}"
-                                        class="open-link-btn flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-cyber-cyan/20 border border-white/10 hover:border-cyber-cyan/40 text-white text-xs sm:text-sm font-semibold text-center transition-all flex items-center justify-center gap-1 cursor-pointer">
-                                        <span>Öffnen</span>
-                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                    </a>
-                                    <button type="button" data-id="${escapeHtml(link.id)}"
-                                        class="like-btn py-2.5 px-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-all flex items-center gap-1 cursor-pointer ${isLiked ? 'bg-cyber-pink/20 border-cyber-pink/50 text-cyber-pink' : 'bg-white/5 hover:bg-white/10 border-white/10 text-slate-200'}">
-                                        <span class="heart-icon">${isLiked ? '❤️' : '🤍'}</span>
-                                        <span>${likes}</span>
-                                    </button>
-                                    <button type="button" data-url="${safeUrl}" title="Kopieren" class="copy-btn py-2.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white cursor-pointer">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
-                                    </button>
-                                    <button type="button" data-title="${safeTitle}" data-url="${safeUrl}" title="Teilen" class="share-btn py-2.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyber-cyan cursor-pointer">
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"></path></svg>
-                                    </button>
-                                </div>
-
-                                ${canManage ? `
-                                <div class="flex items-center gap-1.5 pt-2 border-t border-white/5">
-                                    ${adminUser ? `<button type="button" data-id="${escapeHtml(link.id)}" data-featured="${Boolean(link.featured)}" class="pin-btn py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer ${link.featured ? 'bg-cyber-gold/20 border-cyber-gold/45 text-cyber-gold' : 'bg-white/5 border-white/10 text-slate-300 hover:text-cyber-gold'}" title="Pin/Featured umschalten">${link.featured ? '⭐' : '📌'}</button>` : ''}
-                                    <button type="button" data-id="${escapeHtml(link.id)}" class="edit-btn flex-1 py-2 px-3 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/30 text-cyber-cyan text-xs font-semibold cursor-pointer">✏️ Bearbeiten</button>
-                                    <button type="button" data-id="${escapeHtml(link.id)}" data-title="${safeTitle}" class="delete-btn flex-1 py-2 px-3 rounded-xl bg-cyber-pink/10 hover:bg-cyber-pink/20 border border-cyber-pink/30 text-cyber-pink text-xs font-semibold cursor-pointer">🗑️ Löschen</button>
-                                </div>` : ''}
-                            </div>
-                        </article>
-                    `;
+                    return '<article class="glass-card ' + (link.featured ? 'glass-card-featured' : '') + ' rounded-2xl p-5 flex flex-col justify-between gap-4 animate-fade-in">' +
+                        '<div class="space-y-3">' +
+                            '<div class="flex items-center justify-between gap-2">' +
+                                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                                    '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border ' + getCategoryBadgeStyle(link.category) + '">' + getCategoryIcon(link.category) + ' ' + escapeHtml(link.category || 'Sonstiges') + '</span>' +
+                                    (link.featured ? '<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyber-gold/20 text-cyber-gold border border-cyber-gold/40 uppercase">⭐ Pin</span>' : '') +
+                                '</div>' +
+                                '<span class="text-[11px] text-slate-400 flex-shrink-0">' + formatRelativeTime(link.createdAt) + '</span>' +
+                            '</div>' +
+                            '<div>' +
+                                (isGame
+                                    ? '<button type="button" data-id="' + escapeHtml(link.id) + '" class="play-game-btn text-left font-display font-bold text-white hover:text-cyber-cyan transition-colors text-base sm:text-lg leading-snug break-words block cursor-pointer">' + safeTitle + '</button><p class="text-[11px] text-cyber-cyan/90 mt-0.5">🎮 HTML5 Spiel im Browser</p>'
+                                    : '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" data-id="' + escapeHtml(link.id) + '" class="open-link-btn font-display font-bold text-white hover:text-cyber-cyan transition-colors text-base sm:text-lg leading-snug break-words block">' + safeTitle + '</a>' + (domain ? '<p class="text-[11px] text-cyber-cyan/80 mt-0.5 truncate">🔗 ' + domain + '</p>' : '')) +
+                                '<p class="text-slate-400 text-xs sm:text-sm mt-1.5 leading-relaxed break-words">' + safeDesc + '</p>' +
+                            '</div>' +
+                            (tags.length > 0 ? '<div class="flex flex-wrap gap-1.5">' + tags.map(t => '<button type="button" data-tag="' + escapeHtml(t) + '" class="tag-chip px-2 py-0.5 rounded-md text-[11px] bg-white/5 hover:bg-cyber-cyan/20 border border-white/10 text-slate-300 hover:text-cyber-cyan cursor-pointer">#' + escapeHtml(t) + '</button>').join('') + '</div>' : '') +
+                        '</div>' +
+                        '<div class="space-y-3">' +
+                            '<div class="flex items-center justify-between text-xs pt-2 border-t border-white/5">' +
+                                '<div class="flex items-center gap-2 min-w-0">' +
+                                    '<div class="w-6 h-6 rounded-md bg-gradient-to-br ' + getAvatarGradient(link.authorName) + ' text-black font-bold text-[11px] flex items-center justify-center uppercase flex-shrink-0">' + safeAuthor.charAt(0) + '</div>' +
+                                    '<span class="font-semibold truncate ' + authorStyleCls + '">@' + safeAuthor + '</span>' +
+                                '</div>' +
+                                '<span class="text-cyber-cyan font-semibold flex-shrink-0">👁️ ' + clicks + '</span>' +
+                            '</div>' +
+                            '<div class="flex items-center gap-1.5">' +
+                                (isGame
+                                    ? '<button type="button" data-id="' + escapeHtml(link.id) + '" class="play-game-btn flex-1 py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyber-cyan to-cyber-purple hover:opacity-95 text-white text-xs sm:text-sm font-bold text-center shadow-neon-cyan cursor-pointer">🎮 Jetzt spielen</button>'
+                                    : '<a href="' + safeUrl + '" target="_blank" rel="noopener noreferrer" data-id="' + escapeHtml(link.id) + '" class="open-link-btn flex-1 py-2.5 px-3 rounded-xl bg-white/10 hover:bg-cyber-cyan/20 border border-white/10 text-white text-xs sm:text-sm font-semibold text-center cursor-pointer">Öffnen ↗</a>') +
+                                '<button type="button" data-id="' + escapeHtml(link.id) + '" class="like-btn py-2.5 px-2.5 rounded-xl border text-xs sm:text-sm font-semibold flex items-center gap-1 cursor-pointer ' + (isLiked ? 'bg-cyber-pink/20 border-cyber-pink/50 text-cyber-pink' : 'bg-white/5 border-white/10 text-slate-200') + '"><span class="heart-icon">' + (isLiked ? '❤️' : '🤍') + '</span><span>' + likes + '</span></button>' +
+                                (!isGame
+                                    ? '<button type="button" data-url="' + safeUrl + '" title="Kopieren" class="copy-btn py-2.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white cursor-pointer">📋</button>' +
+                                      '<button type="button" data-title="' + safeTitle + '" data-url="' + safeUrl + '" title="Teilen" class="share-btn py-2.5 px-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-cyber-cyan cursor-pointer">📤</button>'
+                                    : '') +
+                            '</div>' +
+                            (canManage
+                                ? '<div class="flex items-center gap-1.5 pt-2 border-t border-white/5">' +
+                                    (adminUser ? '<button type="button" data-id="' + escapeHtml(link.id) + '" data-featured="' + Boolean(link.featured) + '" class="pin-btn py-2 px-2.5 rounded-xl border text-xs font-semibold cursor-pointer ' + (link.featured ? 'bg-cyber-gold/20 border-cyber-gold/45 text-cyber-gold' : 'bg-white/5 border-white/10 text-slate-300 hover:text-cyber-gold') + '">' + (link.featured ? '⭐' : '📌') + '</button>' : '') +
+                                    '<button type="button" data-id="' + escapeHtml(link.id) + '" class="edit-btn flex-1 py-2 px-3 rounded-xl bg-cyber-cyan/10 hover:bg-cyber-cyan/20 border border-cyber-cyan/30 text-cyber-cyan text-xs font-semibold cursor-pointer">✏️ Bearbeiten</button>' +
+                                    '<button type="button" data-id="' + escapeHtml(link.id) + '" data-title="' + safeTitle + '" class="delete-btn flex-1 py-2 px-3 rounded-xl bg-cyber-pink/10 hover:bg-cyber-pink/20 border border-cyber-pink/30 text-cyber-pink text-xs font-semibold cursor-pointer">🗑️ Löschen</button>' +
+                                  '</div>'
+                                : '') +
+                        '</div>' +
+                    '</article>';
                 }).join('');
+            }
+
+            function updateViewTabsUI() {
+                const inactive = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white cursor-pointer';
+                const active = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-neon-cyan cursor-pointer';
+                $('tabAllLinks').className = activeView === 'all' ? active : inactive;
+                $('tabLeaderboard').className = activeView === 'leaderboard'
+                    ? 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-gold text-black shadow-neon-gold cursor-pointer'
+                    : 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyber-gold cursor-pointer';
+                if (currentUser) $('tabMyLinks').className = (activeView === 'mine' ? active : inactive) + ' flex items-center gap-1.5';
+                if (isAdmin()) {
+                    $('tabAdminUsers').className = activeView === 'admin_users'
+                        ? 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-cyber-gold text-black shadow-neon-gold flex items-center gap-1.5 cursor-pointer'
+                        : 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cyber-gold hover:text-white flex items-center gap-1.5 cursor-pointer';
+                }
+                const showLinks = activeView === 'all' || activeView === 'mine';
+                $('filtersSection').classList.toggle('hidden', !showLinks);
+                $('leaderboardSection').classList.toggle('hidden', activeView !== 'leaderboard');
+                $('adminUsersSection').classList.toggle('hidden', !(activeView === 'admin_users' && isAdmin()));
+                if (!showLinks) {
+                    $('linksGrid').classList.add('hidden');
+                    $('emptyState').classList.add('hidden');
+                    $('loadingState').classList.add('hidden');
+                }
             }
 
             function updateAuthUI(user) {
@@ -1459,134 +1269,85 @@
                     const name = getUserDisplayName(user);
                     const styleCls = getNameStyleClass(user.nameStyle || 'default');
                     const admin = isAdmin(user);
-                    headerLoginBtn.classList.add('hidden');
-                    headerUserArea.classList.remove('hidden');
-                    headerUserArea.classList.add('flex');
-                    userAvatar.textContent = name.charAt(0).toUpperCase();
-                    userDisplayNameHeader.textContent = name;
-                    userDisplayNameHeader.className = `hidden sm:inline text-xs font-semibold max-w-[130px] truncate ${styleCls}`;
-                    if (headerAdminBadge) headerAdminBadge.classList.toggle('hidden', !admin);
-                    dropdownUserName.textContent = name;
-                    dropdownUserName.className = `text-sm font-semibold truncate mt-0.5 ${styleCls}`;
-                    dropdownUserEmail.textContent = user.email || '';
-                    formAuthorPreview.textContent = `@${name}`;
-                    formAuthorPreview.className = `font-semibold ${styleCls}`;
-                    dropdownAdminBadge.classList.toggle('hidden', !admin);
-                    dropdownAdminUsersBtn.classList.toggle('hidden', !admin);
-                    tabMyLinks.classList.remove('hidden');
-                    tabMyLinks.classList.add('flex');
-                    tabAdminUsers.classList.toggle('hidden', !admin);
-                    if (admin) tabAdminUsers.classList.add('flex');
-                    else { tabAdminUsers.classList.remove('flex'); if (activeView === 'admin_users') activeView = 'all'; }
+                    $('headerLoginBtn').classList.add('hidden');
+                    $('headerUserArea').classList.remove('hidden');
+                    $('headerUserArea').classList.add('flex');
+                    $('userAvatar').textContent = name.charAt(0).toUpperCase();
+                    $('userDisplayNameHeader').textContent = name;
+                    $('userDisplayNameHeader').className = 'hidden sm:inline text-xs font-semibold max-w-[120px] truncate ' + styleCls;
+                    $('headerAdminBadge').classList.toggle('hidden', !admin);
+                    $('dropdownAdminBadge').classList.toggle('hidden', !admin);
+                    $('dropdownAdminUsersBtn').classList.toggle('hidden', !admin);
+                    $('dropdownUserName').textContent = name;
+                    $('dropdownUserName').className = 'text-sm font-semibold truncate mt-0.5 ' + styleCls;
+                    $('dropdownUserEmail').textContent = user.email || '';
+                    $('formAuthorPreview').textContent = '@' + name;
+                    $('formAuthorPreview').className = 'font-semibold ' + styleCls;
+                    $('tabMyLinks').classList.remove('hidden');
+                    $('tabMyLinks').classList.add('flex');
+                    $('tabAdminUsers').classList.toggle('hidden', !admin);
+                    if (admin) $('tabAdminUsers').classList.add('flex');
+                    else { $('tabAdminUsers').classList.remove('flex'); if (activeView === 'admin_users') activeView = 'all'; }
                 } else {
-                    headerLoginBtn.classList.remove('hidden');
-                    headerUserArea.classList.add('hidden');
-                    headerUserArea.classList.remove('flex');
-                    userDropdown.classList.add('hidden');
-                    tabMyLinks.classList.add('hidden');
-                    tabMyLinks.classList.remove('flex');
-                    if (headerAdminBadge) headerAdminBadge.classList.add('hidden');
-                    tabAdminUsers.classList.add('hidden');
-                    tabAdminUsers.classList.remove('flex');
+                    $('headerLoginBtn').classList.remove('hidden');
+                    $('headerUserArea').classList.add('hidden');
+                    $('headerUserArea').classList.remove('flex');
+                    $('userDropdown').classList.add('hidden');
+                    $('headerAdminBadge').classList.add('hidden');
+                    $('tabMyLinks').classList.add('hidden');
+                    $('tabMyLinks').classList.remove('flex');
+                    $('tabAdminUsers').classList.add('hidden');
+                    $('tabAdminUsers').classList.remove('flex');
                     if (activeView === 'mine' || activeView === 'admin_users') activeView = 'all';
                 }
                 updateViewTabsUI();
                 renderLinks();
             }
 
-            function updateViewTabsUI() {
-                const inactive = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-all cursor-pointer';
-                const active = 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white shadow-neon-cyan cursor-pointer';
-
-                tabAllLinks.className = activeView === 'all' ? active : inactive;
-                tabLeaderboard.className = activeView === 'leaderboard'
-                    ? 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyber-gold text-black shadow-neon-gold cursor-pointer'
-                    : 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:text-cyber-gold transition-all cursor-pointer';
-
-                if (currentUser) {
-                    tabMyLinks.className = (activeView === 'mine' ? active : inactive) + ' flex items-center gap-1.5';
-                }
-                if (isAdmin()) {
-                    tabAdminUsers.className = activeView === 'admin_users'
-                        ? 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-cyber-gold text-black shadow-neon-gold flex items-center gap-1.5 cursor-pointer'
-                        : 'px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-cyber-gold hover:text-white transition-all flex items-center gap-1.5 cursor-pointer';
-                }
-
-                const showLinks = activeView === 'all' || activeView === 'mine';
-                filtersSection.classList.toggle('hidden', !showLinks);
-                leaderboardSection.classList.toggle('hidden', activeView !== 'leaderboard');
-                adminUsersSection.classList.toggle('hidden', !(activeView === 'admin_users' && isAdmin()));
-                if (!showLinks) {
-                    linksGrid.classList.add('hidden');
-                    emptyState.classList.add('hidden');
-                    loadingState.classList.add('hidden');
-                }
-            }
-
+            // Firebase Sync
             async function fetchLinks() {
                 try {
                     const data = await rtdbRequest('/links.json', 'GET');
-                    if (!data || typeof data !== 'object' || Object.keys(data).length === 0) {
-                        if (!demoSeeded) {
-                            demoSeeded = true;
-                            try {
-                                await rtdbRequest('/links.json', 'PUT', DEMO_LINKS);
-                                allLinks = Object.entries(DEMO_LINKS).map(([id, v]) => ({ id, ...v }));
-                            } catch { allLinks = []; }
-                        } else {
-                            allLinks = [];
+                    if (!data && !demoSeeded) {
+                        demoSeeded = true;
+                        for (const [id, obj] of Object.entries(DEMO_LINKS)) {
+                            await rtdbRequest('/links/' + id + '.json', 'PUT', obj).catch(() => {});
                         }
+                        allLinks = Object.entries(DEMO_LINKS).map(([id, obj]) => ({ id, ...obj }));
+                    } else if (data && typeof data === 'object') {
+                        allLinks = Object.entries(data).map(([id, v]) => ({ id, ...v }));
                     } else {
-                        allLinks = Object.entries(data)
-                            .filter(([, v]) => v && typeof v === 'object')
-                            .map(([id, v]) => ({ id, ...v }));
+                        allLinks = [];
                     }
+                } catch {}
+                if (isInitialLoad) {
                     isInitialLoad = false;
-                    loadingState.classList.add('hidden');
-                    renderLinks();
-                } catch (err) {
-                    console.error('Sync-Fehler (links):', err);
-                    loadingState.classList.add('hidden');
-                    if (isInitialLoad) {
-                        isInitialLoad = false;
-                        renderLinks();
-                        showToast('Datenbank derzeit nicht erreichbar.', 'error');
-                    }
+                    $('loadingState').classList.add('hidden');
                 }
+                renderLinks();
             }
 
             async function fetchUsers() {
                 try {
                     const data = await rtdbRequest('/users.json', 'GET');
-                    const obj = data && typeof data === 'object' ? data : {};
-                    allUsers = Object.entries(obj)
-                        .filter(([, v]) => v && typeof v === 'object')
-                        .map(([key, v]) => ({ key, ...v }));
-                    adminUsersBadge.textContent = String(allUsers.length);
-                    if (currentUser && !isAdmin(currentUser)) {
+                    allUsers = data && typeof data === 'object' ? Object.entries(data).map(([key, v]) => ({ key, ...v })) : [];
+                    if (currentUser) {
                         const me = allUsers.find(u => u.key === currentUser.uid);
-                        if (me && me.banned === true) {
+                        if (me && me.banned === true && !isAdmin(currentUser)) {
                             currentUser = null;
                             clearSession();
                             updateAuthUI(null);
-                            showToast('Dein Konto wurde vom Administrator gesperrt.', 'error');
-                            return;
+                            showToast('Dein Konto wurde gesperrt.', 'error');
+                        } else if (me) {
+                            currentUser.displayName = me.displayName || currentUser.displayName;
+                            currentUser.nameStyle = me.nameStyle || currentUser.nameStyle || 'default';
+                            saveSession(currentUser);
                         }
                     }
-                    if (currentUser) {
-                        const me = allUsers.find(u => u.key === currentUser.uid);
-                        if (me) {
-                            let changed = false;
-                            if (me.displayName && me.displayName !== currentUser.displayName) { currentUser.displayName = me.displayName; changed = true; }
-                            if (me.nameStyle && me.nameStyle !== currentUser.nameStyle) { currentUser.nameStyle = me.nameStyle; changed = true; }
-                            if (changed) { saveSession(currentUser); updateAuthUI(currentUser); }
-                        }
-                    }
-                    updateStats();
+                    $('adminUsersBadge').textContent = String(allUsers.length);
                     if (activeView === 'admin_users' && isAdmin()) renderAdminUsers();
-                } catch (err) {
-                    console.error('Sync-Fehler (users):', err);
-                }
+                    updateStats();
+                } catch {}
             }
 
             function startSync() {
@@ -1596,375 +1357,349 @@
                 pollTimer = setInterval(() => {
                     fetchLinks();
                     fetchUsers();
-                }, POLL_INTERVAL_MS);
+                }, POLL_MS);
             }
 
             // Modals
+            function setAuthTab(tab) {
+                const login = tab === 'login';
+                $('authFeedback').classList.add('hidden');
+                $('loginForm').classList.toggle('hidden', !login);
+                $('registerForm').classList.toggle('hidden', login);
+                $('authTabLogin').className = login ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
+                $('authTabRegister').className = !login ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
+            }
             function showAuthFeedback(msg, type = 'error') {
-                authFeedback.textContent = msg;
-                authFeedback.className = type === 'error'
-                    ? 'mb-4 p-3 rounded-xl text-xs font-medium border border-cyber-pink/40 bg-cyber-pink/10 text-cyber-pink'
-                    : 'mb-4 p-3 rounded-xl text-xs font-medium border border-cyber-cyan/40 bg-cyber-cyan/10 text-cyber-cyan';
+                const el = $('authFeedback');
+                const cls = type === 'error' ? 'bg-cyber-pink/15 border-cyber-pink/40 text-cyber-pink' : 'bg-cyber-cyan/15 border-cyber-cyan/40 text-cyber-cyan';
+                el.className = 'mb-4 p-3 rounded-xl text-xs font-medium border ' + cls;
+                el.textContent = msg;
+                el.classList.remove('hidden');
             }
-            function hideAuthFeedback() { authFeedback.className = 'hidden mb-4 p-3 rounded-xl text-xs font-medium border'; authFeedback.textContent = ''; }
-            function setAuthTab(mode) {
-                hideAuthFeedback();
-                const isL = mode === 'login';
-                loginForm.classList.toggle('hidden', !isL);
-                registerForm.classList.toggle('hidden', isL);
-                authTabLogin.className = isL ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
-                authTabRegister.className = !isL ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
+            function openAuthModal(tab = 'login') {
+                setAuthTab(tab);
+                $('authModal').classList.remove('hidden');
+                $('authModal').classList.add('flex');
             }
-            function openAuthModal(mode = 'login') { setAuthTab(mode); authModal.classList.remove('hidden'); authModal.classList.add('flex'); }
-            function closeAuthModal() { authModal.classList.add('hidden'); authModal.classList.remove('flex'); hideAuthFeedback(); }
+            function closeAuthModal() {
+                $('authModal').classList.add('hidden');
+                $('authModal').classList.remove('flex');
+                openLinkModalAfterAuth = false;
+            }
+
+            function setUploadMode(mode) {
+                uploadMode = mode === 'game' ? 'game' : 'link';
+                const isGame = uploadMode === 'game';
+                $('modeLinkBtn').className = !isGame ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
+                $('modeGameBtn').className = isGame ? 'py-2 rounded-lg text-xs sm:text-sm font-semibold bg-gradient-to-r from-cyber-cyan to-cyber-purple text-white cursor-pointer' : 'py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-400 hover:text-white cursor-pointer';
+                $('urlFieldWrapper').classList.toggle('hidden', isGame);
+                $('gameUploadWrapper').classList.toggle('hidden', !isGame);
+                $('linkUrl').required = !isGame;
+                if (isGame) $('linkCategory').value = 'HTML Game';
+                else if ($('linkCategory').value === 'HTML Game') $('linkCategory').value = 'Website';
+            }
+            function resetGameFileState() {
+                uploadedHtmlCode = '';
+                $('gameFileInput').value = '';
+                $('gameFileInfo').classList.add('hidden');
+            }
+            function handleGameFileSelected(file) {
+                if (!file) return;
+                const name = String(file.name || '').toLowerCase();
+                if (!name.endsWith('.html') && !name.endsWith('.htm')) return showToast('Nur .html oder .htm Dateien erlaubt.', 'error');
+                if (file.size > MAX_GAME_BYTES) return showToast('Datei zu groß (max. 1.5 MB).', 'error');
+                const reader = new FileReader();
+                reader.onload = () => {
+                    uploadedHtmlCode = String(reader.result || '');
+                    $('gameFileName').textContent = file.name;
+                    $('gameFileSize').textContent = (file.size / 1024).toFixed(1) + ' KB';
+                    $('gameFileInfo').classList.remove('hidden');
+                    showToast('HTML-Spiel geladen!', 'success');
+                };
+                reader.onerror = () => showToast('Datei konnte nicht gelesen werden.', 'error');
+                reader.readAsText(file, 'UTF-8');
+            }
 
             function openLinkModal(link = null) {
                 if (!currentUser) {
                     openLinkModalAfterAuth = true;
                     openAuthModal('login');
-                    showAuthFeedback('Bitte melde dich an, um Links zu teilen.', 'info');
+                    showAuthFeedback('Bitte melde dich an, um Links oder Spiele zu teilen.', 'info');
                     return;
                 }
-                formAuthorPreview.textContent = `@${getUserDisplayName(currentUser)}`;
-                formAuthorPreview.className = `font-semibold ${getNameStyleClass(currentUser.nameStyle || 'default')}`;
+                $('formAuthorPreview').textContent = '@' + getUserDisplayName(currentUser);
+                $('formAuthorPreview').className = 'font-semibold ' + getNameStyleClass(currentUser.nameStyle || 'default');
+                resetGameFileState();
                 if (link) {
-                    linkModalTitle.textContent = 'Link bearbeiten';
-                    saveLinkBtn.textContent = 'Speichern';
-                    editLinkId.value = link.id;
-                    linkTitle.value = link.title || '';
-                    linkUrl.value = link.url || '';
-                    linkCategory.value = link.category || 'Website';
-                    linkTags.value = normalizeTags(link.tags).join(', ');
-                    linkDescription.value = link.description || '';
+                    const isGame = Boolean(link.isGame || link.htmlCode);
+                    $('linkModalTitle').textContent = isGame ? 'HTML-Spiel bearbeiten' : 'Link bearbeiten';
+                    $('saveLinkBtn').textContent = 'Speichern';
+                    $('editLinkId').value = link.id;
+                    $('linkTitle').value = link.title || '';
+                    $('linkUrl').value = link.url || '';
+                    $('linkCategory').value = link.category || (isGame ? 'HTML Game' : 'Website');
+                    $('linkTags').value = normalizeTags(link.tags).join(', ');
+                    $('linkDescription').value = link.description || '';
+                    setUploadMode(isGame ? 'game' : 'link');
+                    if (isGame && link.htmlCode) {
+                        uploadedHtmlCode = link.htmlCode;
+                        $('gameFileName').textContent = 'gespeichertes-spiel.html';
+                        $('gameFileSize').textContent = (new Blob([uploadedHtmlCode]).size / 1024).toFixed(1) + ' KB';
+                        $('gameFileInfo').classList.remove('hidden');
+                    }
                 } else {
-                    linkModalTitle.textContent = 'Neuen Link eintragen';
-                    saveLinkBtn.textContent = 'Veröffentlichen';
-                    editLinkId.value = '';
-                    linkForm.reset();
-                    linkCategory.value = 'Website';
+                    $('linkModalTitle').textContent = 'Neuen Link / Spiel eintragen';
+                    $('saveLinkBtn').textContent = 'Veröffentlichen';
+                    $('editLinkId').value = '';
+                    $('linkForm').reset();
+                    $('linkCategory').value = 'Website';
+                    setUploadMode('link');
                 }
-                descCharCount.textContent = `${linkDescription.value.length} / 160`;
-                linkModal.classList.remove('hidden');
-                linkModal.classList.add('flex');
+                $('descCharCount').textContent = $('linkDescription').value.length + ' / 160';
+                $('linkModal').classList.remove('hidden');
+                $('linkModal').classList.add('flex');
             }
-            function closeLinkModal() { linkModal.classList.add('hidden'); linkModal.classList.remove('flex'); }
+            function closeLinkModal() {
+                $('linkModal').classList.add('hidden');
+                $('linkModal').classList.remove('flex');
+            }
 
             function openProfileStyleModal() {
                 if (!currentUser) return openAuthModal('login');
-                profileDisplayNameInput.value = getUserDisplayName(currentUser);
-                const curStyle = currentUser.nameStyle || 'default';
-                profileSelectedStyle.value = curStyle;
-                renderProfileStyleSwatches(curStyle);
+                $('profileDisplayNameInput').value = getUserDisplayName(currentUser);
+                const cur = currentUser.nameStyle || 'default';
+                $('profileSelectedStyle').value = cur;
+                renderProfileStyleSwatches(cur);
                 updateProfileStylePreview();
-                profileStyleModal.classList.remove('hidden');
-                profileStyleModal.classList.add('flex');
+                $('profileStyleModal').classList.remove('hidden');
+                $('profileStyleModal').classList.add('flex');
             }
             function closeProfileStyleModal() {
-                profileStyleModal.classList.add('hidden');
-                profileStyleModal.classList.remove('flex');
+                $('profileStyleModal').classList.add('hidden');
+                $('profileStyleModal').classList.remove('flex');
             }
 
-            // Events
-            logoHomeBtn.addEventListener('click', () => { activeView = 'all'; updateViewTabsUI(); renderLinks(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
-            openAddModalBtn.addEventListener('click', () => openLinkModal(null));
-            headerLoginBtn.addEventListener('click', () => openAuthModal('login'));
+            function openGamePlayer(item) {
+                if (!item || !item.htmlCode) return showToast('Kein HTML-Code hinterlegt.', 'error');
+                activeGameCode = item.htmlCode;
+                $('gamePlayerTitle').textContent = '🎮 ' + (item.title || 'HTML-Spiel');
+                $('gamePlayerAuthor').textContent = '@' + (item.authorName || 'Creator');
+                $('gamePlayerAuthor').className = 'text-[11px] font-semibold truncate ' + getNameStyleClass(resolveUserNameStyle(item.authorId || item.createdBy, item.authorNameStyle));
+                $('gamePlayerIframe').srcdoc = activeGameCode;
+                $('gamePlayerModal').classList.remove('hidden');
+                $('gamePlayerModal').classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeGamePlayer() {
+                if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+                cssFullscreenActive = false;
+                $('gamePlayerContainer').className = 'glass-panel border border-cyber-cyan/40 rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in';
+                $('gamePlayerModal').classList.add('hidden');
+                $('gamePlayerModal').classList.remove('flex');
+                $('gamePlayerIframe').srcdoc = '';
+                activeGameCode = '';
+                document.body.style.overflow = '';
+            }
 
-            // Profil-Dropdown & Navigation
-            userMenuBtn.addEventListener('click', (e) => {
-                e.stopPropagation();
-                userDropdown.classList.toggle('hidden');
-            });
-            dropdownAllLinksBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                activeView = 'all';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            dropdownMyLinksBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                if (!currentUser) return openAuthModal('login');
-                activeView = 'mine';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            dropdownProfileStyleBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                openProfileStyleModal();
-            });
-            dropdownLeaderboardBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                activeView = 'leaderboard';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            dropdownAdminUsersBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                if (!isAdmin()) return showToast('Nur für Administratoren.', 'error');
-                activeView = 'admin_users';
-                updateViewTabsUI();
-                fetchUsers();
-                renderLinks();
-            });
-            logoutBtn.addEventListener('click', () => {
-                userDropdown.classList.add('hidden');
-                currentUser = null;
-                clearSession();
-                updateAuthUI(null);
-                showToast('Erfolgreich abgemeldet.', 'info');
-            });
+            // Event-Listener
+            $('logoHomeBtn').addEventListener('click', () => { activeView = 'all'; updateViewTabsUI(); renderLinks(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+            $('openAddModalBtn').addEventListener('click', () => openLinkModal(null));
+            $('headerLoginBtn').addEventListener('click', () => openAuthModal('login'));
 
-            // Haupt-Tabs
-            tabAllLinks.addEventListener('click', () => {
-                activeView = 'all';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            tabLeaderboard.addEventListener('click', () => {
-                activeView = 'leaderboard';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            tabMyLinks.addEventListener('click', () => {
-                if (!currentUser) return openAuthModal('login');
-                activeView = 'mine';
-                updateViewTabsUI();
-                renderLinks();
-            });
-            tabAdminUsers.addEventListener('click', () => {
-                if (!isAdmin()) return showToast('Nur für Administratoren.', 'error');
-                activeView = 'admin_users';
-                updateViewTabsUI();
-                fetchUsers();
-                renderLinks();
-            });
+            $('userMenuBtn').addEventListener('click', (e) => { e.stopPropagation(); $('userDropdown').classList.toggle('hidden'); });
+            $('dropdownProfileStyleBtn').addEventListener('click', () => { $('userDropdown').classList.add('hidden'); openProfileStyleModal(); });
+            $('dropdownMyLinksBtn').addEventListener('click', () => { $('userDropdown').classList.add('hidden'); activeView = 'mine'; updateViewTabsUI(); renderLinks(); });
+            $('dropdownAdminUsersBtn').addEventListener('click', () => { $('userDropdown').classList.add('hidden'); if (isAdmin()) { activeView = 'admin_users'; updateViewTabsUI(); fetchUsers(); renderLinks(); } });
+            $('logoutBtn').addEventListener('click', () => { currentUser = null; clearSession(); updateAuthUI(null); showToast('Erfolgreich abgemeldet.', 'info'); });
 
-            // Suche, Sortierung & Kategorien
-            searchInput.addEventListener('input', (e) => {
-                searchQuery = e.target.value;
-                renderLinks();
-            });
-            sortSelect.addEventListener('change', (e) => {
-                sortBy = e.target.value;
-                renderLinks();
-            });
-            categoryFilters.addEventListener('click', (e) => {
+            $('tabAllLinks').addEventListener('click', () => { activeView = 'all'; updateViewTabsUI(); renderLinks(); });
+            $('tabLeaderboard').addEventListener('click', () => { activeView = 'leaderboard'; updateViewTabsUI(); renderLinks(); });
+            $('tabMyLinks').addEventListener('click', () => { if (!currentUser) return openAuthModal('login'); activeView = 'mine'; updateViewTabsUI(); renderLinks(); });
+            $('tabAdminUsers').addEventListener('click', () => { if (!isAdmin()) return; activeView = 'admin_users'; updateViewTabsUI(); fetchUsers(); renderLinks(); });
+
+            $('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderLinks(); });
+            $('sortSelect').addEventListener('change', (e) => { sortBy = e.target.value; renderLinks(); });
+            $('adminUserSearchInput').addEventListener('input', (e) => { adminUserSearchQuery = e.target.value; renderAdminUsers(); });
+            $('categoryFilters').addEventListener('click', (e) => {
                 const pill = e.target.closest('.category-pill');
                 if (!pill) return;
                 activeCategory = pill.dataset.category || 'Alle';
                 renderCategoryFilters();
                 renderLinks();
             });
+            const resetFilters = () => { activeCategory = 'Alle'; searchQuery = ''; $('searchInput').value = ''; renderCategoryFilters(); renderLinks(); };
+            $('resetFiltersBtn').addEventListener('click', resetFilters);
+            $('clearSearchChip').addEventListener('click', resetFilters);
 
-            closeAuthModalBtn.addEventListener('click', closeAuthModal);
-            authTabLogin.addEventListener('click', () => setAuthTab('login'));
-            authTabRegister.addEventListener('click', () => setAuthTab('register'));
-            closeLinkModalBtn.addEventListener('click', closeLinkModal);
-            cancelLinkModalBtn.addEventListener('click', closeLinkModal);
-            linkDescription.addEventListener('input', () => { descCharCount.textContent = `${linkDescription.value.length} / 160`; });
+            $('closeAuthModalBtn').addEventListener('click', closeAuthModal);
+            $('authTabLogin').addEventListener('click', () => setAuthTab('login'));
+            $('authTabRegister').addEventListener('click', () => setAuthTab('register'));
+            $('registerName').addEventListener('input', updateRegisterPreview);
+            $('registerNameStyle').addEventListener('change', updateRegisterPreview);
 
-            registerName.addEventListener('input', updateRegisterPreview);
-            registerNameStyle.addEventListener('change', updateRegisterPreview);
+            $('loginForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = $('loginEmail').value.trim().toLowerCase();
+                const pw = $('loginPassword').value;
+                const key = emailToKey(email);
+                $('loginSubmitBtn').disabled = true;
+                try {
+                    const user = await rtdbRequest('/users/' + key + '.json', 'GET');
+                    if (!user) return showAuthFeedback('Kein Konto mit dieser E-Mail gefunden.', 'error');
+                    if (user.banned === true && email !== ADMIN_EMAIL.toLowerCase()) return showAuthFeedback('Dieses Konto ist gesperrt.', 'error');
+                    const hash = await hashPassword(pw);
+                    if (user.passwordHash !== hash) return showAuthFeedback('Falsches Passwort.', 'error');
+                    currentUser = { uid: key, email, displayName: user.displayName || email.split('@')[0], nameStyle: user.nameStyle || 'default' };
+                    saveSession(currentUser);
+                    const wasPending = openLinkModalAfterAuth;
+                    closeAuthModal();
+                    updateAuthUI(currentUser);
+                    showToast('Willkommen zurück, ' + currentUser.displayName + '!', 'success');
+                    if (wasPending) openLinkModal(null);
+                } catch { showAuthFeedback('Verbindungsfehler beim Anmelden.', 'error'); }
+                finally { $('loginSubmitBtn').disabled = false; }
+            });
 
-            closeProfileStyleBtn.addEventListener('click', closeProfileStyleModal);
-            cancelProfileStyleBtn.addEventListener('click', closeProfileStyleModal);
-            profileDisplayNameInput.addEventListener('input', updateProfileStylePreview);
-            profileStyleSwatches.addEventListener('click', (e) => {
+            $('registerForm').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = $('registerName').value.trim();
+                const email = $('registerEmail').value.trim().toLowerCase();
+                const pw = $('registerPassword').value;
+                const style = $('registerNameStyle').value || 'default';
+                const key = emailToKey(email);
+                $('registerSubmitBtn').disabled = true;
+                try {
+                    const exists = await rtdbRequest('/users/' + key + '.json', 'GET');
+                    if (exists) return showAuthFeedback('Diese E-Mail ist bereits registriert.', 'error');
+                    const passwordHash = await hashPassword(pw);
+                    const newUser = { displayName: name, email, passwordHash, nameStyle: style, banned: false, createdAt: Date.now() };
+                    await rtdbRequest('/users/' + key + '.json', 'PUT', newUser);
+                    currentUser = { uid: key, email, displayName: name, nameStyle: style };
+                    saveSession(currentUser);
+                    allUsers.push({ key, ...newUser });
+                    const wasPending = openLinkModalAfterAuth;
+                    closeAuthModal();
+                    updateAuthUI(currentUser);
+                    showToast('Konto erstellt! Willkommen, ' + name + '!', 'success');
+                    if (wasPending) openLinkModal(null);
+                } catch { showAuthFeedback('Registrierung fehlgeschlagen.', 'error'); }
+                finally { $('registerSubmitBtn').disabled = false; }
+            });
+
+            $('closeProfileStyleBtn').addEventListener('click', closeProfileStyleModal);
+            $('cancelProfileStyleBtn').addEventListener('click', closeProfileStyleModal);
+            $('profileDisplayNameInput').addEventListener('input', updateProfileStylePreview);
+            $('profileStyleSwatches').addEventListener('click', (e) => {
                 const btn = e.target.closest('.style-swatch-btn');
                 if (!btn) return;
-                const styleId = btn.dataset.style || 'default';
-                profileSelectedStyle.value = styleId;
-                renderProfileStyleSwatches(styleId);
+                $('profileSelectedStyle').value = btn.dataset.style;
+                renderProfileStyleSwatches(btn.dataset.style);
                 updateProfileStylePreview();
             });
-
-            adminEditUserName.addEventListener('input', updateAdminEditStylePreview);
-            adminEditUserStyle.addEventListener('change', updateAdminEditStylePreview);
-
-            window.addEventListener('click', (e) => {
-                if (!headerUserArea.contains(e.target)) userDropdown.classList.add('hidden');
-                if (e.target === authModal) closeAuthModal();
-                if (e.target === linkModal) closeLinkModal();
-                if (e.target === profileStyleModal) closeProfileStyleModal();
-                if (e.target === deleteConfirmModal) { deleteConfirmModal.classList.add('hidden'); deleteConfirmModal.classList.remove('flex'); }
-                if (e.target === adminEditUserModal) { adminEditUserModal.classList.add('hidden'); adminEditUserModal.classList.remove('flex'); }
-                if (e.target === adminDeleteUserModal) { adminDeleteUserModal.classList.add('hidden'); adminDeleteUserModal.classList.remove('flex'); }
-            });
-
-            window.addEventListener('keydown', (e) => {
-                if (e.key !== 'Escape') return;
-                userDropdown.classList.add('hidden');
-                closeAuthModal();
-                closeLinkModal();
-                closeProfileStyleModal();
-                deleteConfirmModal.classList.add('hidden'); deleteConfirmModal.classList.remove('flex');
-                adminEditUserModal.classList.add('hidden'); adminEditUserModal.classList.remove('flex');
-                adminDeleteUserModal.classList.add('hidden'); adminDeleteUserModal.classList.remove('flex');
-            });
-            const resetAllFilters = () => {
-                searchQuery = '';
-                searchInput.value = '';
-                activeCategory = 'Alle';
-                if (activeView === 'mine') activeView = 'all';
-                renderCategoryFilters();
-                updateViewTabsUI();
-                renderLinks();
-            };
-            resetFiltersBtn.addEventListener('click', resetAllFilters);
-            clearSearchChip.addEventListener('click', resetAllFilters);
-            adminUserSearchInput.addEventListener('input', (e) => { adminUserSearchQuery = e.target.value; renderAdminUsers(); });
-
-            // Login / Register
-            loginForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                hideAuthFeedback();
-                const email = loginEmail.value.trim().toLowerCase();
-                const password = loginPassword.value;
-                loginSubmitBtn.disabled = true;
-                loginSubmitBtn.textContent = 'Prüfe...';
-                try {
-                    const userKey = emailToKey(email);
-                    const userData = await rtdbRequest(`/users/${userKey}.json`, 'GET');
-                    if (!userData) { showAuthFeedback('Kein Konto mit dieser E-Mail gefunden.', 'error'); return; }
-                    if (userData.passwordHash !== await hashPassword(password)) { showAuthFeedback('E-Mail oder Passwort falsch.', 'error'); return; }
-                    if (userData.banned === true && email !== ADMIN_EMAIL) { showAuthFeedback('Dieses Konto wurde gesperrt.', 'error'); return; }
-                    currentUser = {
-                        uid: userKey,
-                        email: userData.email || email,
-                        displayName: userData.displayName || email.split('@')[0],
-                        nameStyle: userData.nameStyle || 'default',
-                    };
-                    saveSession(currentUser);
-                    updateAuthUI(currentUser);
-                    closeAuthModal();
-                    loginForm.reset();
-                    showToast(`Willkommen zurück, ${currentUser.displayName}!`, 'success');
-                    if (openLinkModalAfterAuth) { openLinkModalAfterAuth = false; openLinkModal(null); }
-                } catch { showAuthFeedback('Verbindungsfehler beim Login.', 'error'); }
-                finally { loginSubmitBtn.disabled = false; loginSubmitBtn.textContent = 'Anmelden'; }
-            });
-
-            registerForm.addEventListener('submit', async (e) => {
-                e.preventDefault();
-                hideAuthFeedback();
-                const displayName = registerName.value.trim();
-                const email = registerEmail.value.trim().toLowerCase();
-                const password = registerPassword.value;
-                const nameStyle = registerNameStyle.value || 'default';
-                if (!displayName || !email || password.length < 6) return;
-                registerSubmitBtn.disabled = true;
-                registerSubmitBtn.textContent = 'Erstelle...';
-                try {
-                    const userKey = emailToKey(email);
-                    if (await rtdbRequest(`/users/${userKey}.json`, 'GET')) { showAuthFeedback('Diese E-Mail existiert bereits.', 'error'); return; }
-                    const record = { email, displayName, nameStyle, passwordHash: await hashPassword(password), banned: false, createdAt: Date.now() };
-                    await rtdbRequest(`/users/${userKey}.json`, 'PUT', record);
-                    currentUser = { uid: userKey, email, displayName, nameStyle };
-                    saveSession(currentUser);
-                    allUsers.push({ key: userKey, ...record });
-                    updateAuthUI(currentUser);
-                    closeAuthModal();
-                    registerForm.reset();
-                    updateRegisterPreview();
-                    showToast('Konto erfolgreich erstellt!', 'success');
-                    if (openLinkModalAfterAuth) { openLinkModalAfterAuth = false; openLinkModal(null); }
-                } catch { showAuthFeedback('Konto konnte nicht erstellt werden.', 'error'); }
-                finally { registerSubmitBtn.disabled = false; registerSubmitBtn.textContent = 'Konto erstellen'; }
-            });
-
-            // Profil & Name-Style speichern
-            profileStyleForm.addEventListener('submit', async (e) => {
+            $('profileStyleForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (!currentUser) return;
-                const newName = profileDisplayNameInput.value.trim();
-                const newStyle = profileSelectedStyle.value || 'default';
+                const newName = $('profileDisplayNameInput').value.trim();
+                const newStyle = $('profileSelectedStyle').value || 'default';
                 if (!newName) return;
-                saveProfileStyleBtn.disabled = true;
-                saveProfileStyleBtn.textContent = 'Speichere...';
+                $('saveProfileStyleBtn').disabled = true;
                 try {
-                    await rtdbRequest(`/users/${currentUser.uid}.json`, 'PATCH', { displayName: newName, nameStyle: newStyle });
+                    await rtdbRequest('/users/' + currentUser.uid + '.json', 'PATCH', { displayName: newName, nameStyle: newStyle });
                     currentUser.displayName = newName;
                     currentUser.nameStyle = newStyle;
                     saveSession(currentUser);
-
                     const u = allUsers.find(x => x.key === currentUser.uid);
                     if (u) { u.displayName = newName; u.nameStyle = newStyle; }
-
-                    const myLinks = allLinks.filter(l => l.authorId === currentUser.uid || l.createdBy === currentUser.uid);
-                    for (const l of myLinks) {
-                        l.authorName = newName;
-                        l.authorNameStyle = newStyle;
-                        rtdbRequest(`/links/${l.id}.json`, 'PATCH', { authorName: newName, authorNameStyle: newStyle }).catch(() => {});
+                    for (const l of allLinks.filter(x => x.authorId === currentUser.uid || x.createdBy === currentUser.uid)) {
+                        l.authorName = newName; l.authorNameStyle = newStyle;
+                        rtdbRequest('/links/' + l.id + '.json', 'PATCH', { authorName: newName, authorNameStyle: newStyle }).catch(() => {});
                     }
-
-                    updateAuthUI(currentUser);
                     closeProfileStyleModal();
+                    updateAuthUI(currentUser);
                     showToast('Profil & Name-Style gespeichert!', 'success');
-                } catch {
-                    showToast('Fehler beim Speichern des Profils.', 'error');
-                } finally {
-                    saveProfileStyleBtn.disabled = false;
-                    saveProfileStyleBtn.textContent = 'Speichern';
-                }
+                } catch { showToast('Fehler beim Speichern.', 'error'); }
+                finally { $('saveProfileStyleBtn').disabled = false; }
             });
 
-            // Link speichern
-            linkForm.addEventListener('submit', async (e) => {
+            $('closeLinkModalBtn').addEventListener('click', closeLinkModal);
+            $('cancelLinkModalBtn').addEventListener('click', closeLinkModal);
+            $('linkDescription').addEventListener('input', () => { $('descCharCount').textContent = $('linkDescription').value.length + ' / 160'; });
+            $('modeLinkBtn').addEventListener('click', () => setUploadMode('link'));
+            $('modeGameBtn').addEventListener('click', () => setUploadMode('game'));
+            $('clearGameFileBtn').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); resetGameFileState(); });
+            $('gameFileInput').addEventListener('change', (e) => { if (e.target.files && e.target.files[0]) handleGameFileSelected(e.target.files[0]); });
+            $('gameDropzone').addEventListener('dragover', (e) => { e.preventDefault(); $('gameDropzone').classList.add('border-cyber-cyan', 'bg-cyber-cyan/15'); });
+            $('gameDropzone').addEventListener('dragleave', () => { $('gameDropzone').classList.remove('border-cyber-cyan', 'bg-cyber-cyan/15'); });
+            $('gameDropzone').addEventListener('drop', (e) => {
+                e.preventDefault();
+                $('gameDropzone').classList.remove('border-cyber-cyan', 'bg-cyber-cyan/15');
+                if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) handleGameFileSelected(e.dataTransfer.files[0]);
+            });
+
+            $('linkForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (!currentUser) return openAuthModal('login');
-                const title = linkTitle.value.trim();
-                const url = linkUrl.value.trim();
-                const category = linkCategory.value;
-                const tags = normalizeTags(linkTags.value);
-                const description = linkDescription.value.trim();
-                if (!isValidHttpUrl(url)) return showToast('Bitte gültige URL (https://...) eingeben.', 'error');
-                const idToEdit = editLinkId.value.trim();
-                saveLinkBtn.disabled = true;
-                saveLinkBtn.textContent = 'Speichere...';
+                const title = $('linkTitle').value.trim();
+                const isGame = uploadMode === 'game';
+                const url = isGame ? '' : $('linkUrl').value.trim();
+                const category = isGame ? 'HTML Game' : $('linkCategory').value;
+                const tags = normalizeTags($('linkTags').value);
+                const description = $('linkDescription').value.trim();
+                if (!isGame && !isValidHttpUrl(url)) return showToast('Bitte gültige URL (https://...) eingeben.', 'error');
+                if (isGame && !uploadedHtmlCode) return showToast('Bitte zuerst eine .html Datei hochladen.', 'error');
+
+                const idToEdit = $('editLinkId').value.trim();
+                $('saveLinkBtn').disabled = true;
                 try {
+                    const payload = { title, url, category, tags, description, isGame, htmlCode: isGame ? uploadedHtmlCode : null };
                     if (idToEdit) {
-                        await rtdbRequest(`/links/${idToEdit}.json`, 'PATCH', { title, url, category, tags, description, updatedAt: Date.now() });
+                        await rtdbRequest('/links/' + idToEdit + '.json', 'PATCH', { ...payload, updatedAt: Date.now() });
                         const idx = allLinks.findIndex(l => l.id === idToEdit);
-                        if (idx !== -1) allLinks[idx] = { ...allLinks[idx], title, url, category, tags, description };
+                        if (idx !== -1) allLinks[idx] = { ...allLinks[idx], ...payload };
                         showToast('Beitrag aktualisiert!', 'success');
                     } else {
-                        const newId = `lnk_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+                        const newId = (isGame ? 'game_' : 'lnk_') + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
                         const newLink = {
-                            title, url, category, tags, description,
+                            ...payload,
                             authorId: currentUser.uid,
                             authorName: getUserDisplayName(currentUser),
                             authorNameStyle: currentUser.nameStyle || 'default',
                             clicks: 0, likes: 0, featured: false, createdAt: Date.now()
                         };
-                        await rtdbRequest(`/links/${newId}.json`, 'PUT', newLink);
+                        await rtdbRequest('/links/' + newId + '.json', 'PUT', newLink);
                         allLinks.unshift({ id: newId, ...newLink });
-                        showToast('Link live veröffentlicht!', 'success');
+                        showToast(isGame ? 'HTML-Spiel veröffentlicht!' : 'Link veröffentlicht!', 'success');
                     }
                     closeLinkModal();
                     renderLinks();
                 } catch { showToast('Fehler beim Speichern.', 'error'); }
-                finally { saveLinkBtn.disabled = false; saveLinkBtn.textContent = idToEdit ? 'Speichern' : 'Veröffentlichen'; }
+                finally { $('saveLinkBtn').disabled = false; }
             });
 
-            // Link- & Spotlight-Klicks
-            async function handleLinkClickEvent(e) {
-                const openBtn = e.target.closest('.open-link-btn');
-                if (openBtn) {
-                    const id = openBtn.dataset.id;
-                    const item = allLinks.find(l => l.id === id);
+            async function handleCardClick(e) {
+                const playBtn = e.target.closest('.play-game-btn');
+                if (playBtn) {
+                    const item = allLinks.find(l => l.id === playBtn.dataset.id);
                     if (item) {
                         item.clicks = (Number(item.clicks) || 0) + 1;
                         renderLinks();
-                        rtdbRequest(`/links/${id}.json`, 'PATCH', { clicks: item.clicks }).catch(() => {});
+                        rtdbRequest('/links/' + item.id + '.json', 'PATCH', { clicks: item.clicks }).catch(() => {});
+                        openGamePlayer(item);
+                    }
+                    return;
+                }
+                const openBtn = e.target.closest('.open-link-btn');
+                if (openBtn) {
+                    const item = allLinks.find(l => l.id === openBtn.dataset.id);
+                    if (item) {
+                        item.clicks = (Number(item.clicks) || 0) + 1;
+                        renderLinks();
+                        rtdbRequest('/links/' + item.id + '.json', 'PATCH', { clicks: item.clicks }).catch(() => {});
                     }
                     return;
                 }
                 const tagChip = e.target.closest('.tag-chip');
-                if (tagChip) {
-                    searchQuery = `#${tagChip.dataset.tag}`;
-                    searchInput.value = searchQuery;
-                    renderLinks();
-                    return;
-                }
+                if (tagChip) { searchQuery = '#' + tagChip.dataset.tag; $('searchInput').value = searchQuery; renderLinks(); return; }
                 const likeBtn = e.target.closest('.like-btn');
                 if (likeBtn) {
                     const id = likeBtn.dataset.id;
@@ -1978,23 +1713,15 @@
                     const icon = likeBtn.querySelector('.heart-icon');
                     if (icon) icon.classList.add('animate-pop');
                     renderLinks();
-                    rtdbRequest(`/links/${id}.json`, 'PATCH', { likes: item.likes }).catch(() => {});
+                    rtdbRequest('/links/' + id + '.json', 'PATCH', { likes: item.likes }).catch(() => {});
                     return;
                 }
                 const copyBtn = e.target.closest('.copy-btn');
-                if (copyBtn) {
-                    if (copyText(copyBtn.dataset.url)) showToast('Link kopiert!', 'success');
-                    return;
-                }
+                if (copyBtn) { if (copyText(copyBtn.dataset.url)) showToast('Link kopiert!', 'success'); return; }
                 const shareBtn = e.target.closest('.share-btn');
                 if (shareBtn) {
-                    const title = shareBtn.dataset.title || 'LinkDrop';
-                    const url = shareBtn.dataset.url;
-                    if (navigator.share) {
-                        navigator.share({ title, url }).catch(() => {});
-                    } else if (copyText(url)) {
-                        showToast('Link zum Teilen kopiert!', 'info');
-                    }
+                    if (navigator.share) navigator.share({ title: shareBtn.dataset.title || 'LinkDrop', url: shareBtn.dataset.url }).catch(() => {});
+                    else if (copyText(shareBtn.dataset.url)) showToast('Link zum Teilen kopiert!', 'info');
                     return;
                 }
                 const pinBtn = e.target.closest('.pin-btn');
@@ -2004,7 +1731,7 @@
                     const item = allLinks.find(l => l.id === id);
                     if (item) item.featured = next;
                     renderLinks();
-                    rtdbRequest(`/links/${id}.json`, 'PATCH', { featured: next })
+                    rtdbRequest('/links/' + id + '.json', 'PATCH', { featured: next })
                         .then(() => showToast(next ? 'Als Featured angepinnt!' : 'Pin entfernt.', 'gold'))
                         .catch(() => showToast('Fehler beim Anpinnen.', 'error'));
                     return;
@@ -2015,100 +1742,94 @@
                     if (item) openLinkModal(item);
                     return;
                 }
-                const deleteBtn = e.target.closest('.delete-btn');
-                if (deleteBtn) {
-                    pendingDeleteId = deleteBtn.dataset.id;
-                    deleteTargetTitle.textContent = deleteBtn.dataset.title || 'diesen Beitrag';
-                    deleteConfirmModal.classList.remove('hidden');
-                    deleteConfirmModal.classList.add('flex');
+                const delBtn = e.target.closest('.delete-btn');
+                if (delBtn) {
+                    pendingDeleteId = delBtn.dataset.id;
+                    $('deleteTargetTitle').textContent = delBtn.dataset.title || 'diesen Beitrag';
+                    $('deleteConfirmModal').classList.remove('hidden');
+                    $('deleteConfirmModal').classList.add('flex');
                 }
             }
-            linksGrid.addEventListener('click', handleLinkClickEvent);
-            spotlightSection.addEventListener('click', handleLinkClickEvent);
+            $('linksGrid').addEventListener('click', handleCardClick);
+            $('spotlightSection').addEventListener('click', handleCardClick);
 
-            // Beitrag löschen bestätigen
-            cancelDeleteBtn.addEventListener('click', () => { pendingDeleteId = null; deleteConfirmModal.classList.add('hidden'); deleteConfirmModal.classList.remove('flex'); });
-            confirmDeleteBtn.addEventListener('click', async () => {
+            $('cancelDeleteBtn').addEventListener('click', () => { pendingDeleteId = null; $('deleteConfirmModal').classList.add('hidden'); $('deleteConfirmModal').classList.remove('flex'); });
+            $('confirmDeleteBtn').addEventListener('click', async () => {
                 if (!pendingDeleteId) return;
                 const id = pendingDeleteId;
-                confirmDeleteBtn.disabled = true;
+                $('confirmDeleteBtn').disabled = true;
                 try {
-                    await rtdbRequest(`/links/${id}.json`, 'DELETE');
+                    await rtdbRequest('/links/' + id + '.json', 'DELETE');
                     allLinks = allLinks.filter(l => l.id !== id);
                     renderLinks();
                     showToast('Beitrag entfernt.', 'success');
                 } catch { showToast('Löschen fehlgeschlagen.', 'error'); }
-                finally { pendingDeleteId = null; confirmDeleteBtn.disabled = false; deleteConfirmModal.classList.add('hidden'); deleteConfirmModal.classList.remove('flex'); }
+                finally { pendingDeleteId = null; $('confirmDeleteBtn').disabled = false; $('deleteConfirmModal').classList.add('hidden'); $('deleteConfirmModal').classList.remove('flex'); }
             });
 
-            // Admin User Aktionen
-            adminUsersGrid.addEventListener('click', async (e) => {
+            // Admin User-Aktionen
+            $('adminUsersGrid').addEventListener('click', async (e) => {
                 if (!isAdmin()) return;
                 const editBtn = e.target.closest('.admin-edit-user-btn');
                 if (editBtn) {
                     const u = allUsers.find(x => x.key === editBtn.dataset.key);
                     if (!u) return;
-                    adminEditUserKey.value = u.key;
-                    adminEditUserEmail.textContent = u.email || '-';
-                    adminEditUserName.value = u.displayName || '';
-                    adminEditUserStyle.value = u.nameStyle || 'default';
+                    $('adminEditUserKey').value = u.key;
+                    $('adminEditUserEmail').textContent = u.email || '-';
+                    $('adminEditUserName').value = u.displayName || '';
+                    $('adminEditUserStyle').value = u.nameStyle || 'default';
                     updateAdminEditStylePreview();
-                    adminEditUserModal.classList.remove('hidden');
-                    adminEditUserModal.classList.add('flex');
+                    $('adminEditUserModal').classList.remove('hidden');
+                    $('adminEditUserModal').classList.add('flex');
                     return;
                 }
                 const banBtn = e.target.closest('.admin-ban-user-btn');
                 if (banBtn) {
                     const key = banBtn.dataset.key;
-                    const target = allUsers.find(x => x.key === key);
-                    if (target && String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-                        showToast('Das Admin-Konto kann nicht gesperrt werden.', 'error');
-                        return;
-                    }
-                    const nextBanned = banBtn.dataset.banned !== 'true';
+                    const t = allUsers.find(x => x.key === key);
+                    if (t && String(t.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) return showToast('Admin-Konto ist geschützt.', 'error');
+                    const next = banBtn.dataset.banned !== 'true';
                     try {
-                        await rtdbRequest(`/users/${key}.json`, 'PATCH', { banned: nextBanned });
-                        if (target) target.banned = nextBanned;
+                        await rtdbRequest('/users/' + key + '.json', 'PATCH', { banned: next });
+                        if (t) t.banned = next;
                         renderAdminUsers();
                         updateStats();
-                        showToast(nextBanned ? 'Nutzer gesperrt.' : 'Nutzer entsperrt.', 'gold');
+                        showToast(next ? 'Nutzer gesperrt.' : 'Nutzer entsperrt.', 'gold');
                     } catch { showToast('Fehler beim Aktualisieren.', 'error'); }
                     return;
                 }
                 const delBtn = e.target.closest('.admin-delete-user-btn');
                 if (delBtn) {
-                    const target = allUsers.find(x => x.key === delBtn.dataset.key);
-                    if (target && String(target.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
-                        showToast('Das Admin-Konto kann nicht gelöscht werden.', 'error');
-                        return;
-                    }
+                    const t = allUsers.find(x => x.key === delBtn.dataset.key);
+                    if (t && String(t.email || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase()) return showToast('Admin-Konto ist geschützt.', 'error');
                     pendingDeleteUserKey = delBtn.dataset.key;
-                    adminDeleteUserLabel.textContent = delBtn.dataset.label || '';
-                    adminDeleteUserLinksCheckbox.checked = false;
-                    adminDeleteUserModal.classList.remove('hidden');
-                    adminDeleteUserModal.classList.add('flex');
+                    $('adminDeleteUserLabel').textContent = delBtn.dataset.label || '';
+                    $('adminDeleteUserLinksCheckbox').checked = false;
+                    $('adminDeleteUserModal').classList.remove('hidden');
+                    $('adminDeleteUserModal').classList.add('flex');
                 }
             });
 
-            const closeAdminEdit = () => { adminEditUserModal.classList.add('hidden'); adminEditUserModal.classList.remove('flex'); };
-            closeAdminEditUserBtn.addEventListener('click', closeAdminEdit);
-            cancelAdminEditUserBtn.addEventListener('click', closeAdminEdit);
-            adminEditUserForm.addEventListener('submit', async (e) => {
+            const closeAdminEdit = () => { $('adminEditUserModal').classList.add('hidden'); $('adminEditUserModal').classList.remove('flex'); };
+            $('closeAdminEditUserBtn').addEventListener('click', closeAdminEdit);
+            $('cancelAdminEditUserBtn').addEventListener('click', closeAdminEdit);
+            $('adminEditUserName').addEventListener('input', updateAdminEditStylePreview);
+            $('adminEditUserStyle').addEventListener('change', updateAdminEditStylePreview);
+            $('adminEditUserForm').addEventListener('submit', async (e) => {
                 e.preventDefault();
                 if (!isAdmin()) return;
-                const key = adminEditUserKey.value;
-                const newName = adminEditUserName.value.trim();
-                const newStyle = adminEditUserStyle.value || 'default';
+                const key = $('adminEditUserKey').value;
+                const newName = $('adminEditUserName').value.trim();
+                const newStyle = $('adminEditUserStyle').value || 'default';
                 if (!key || !newName) return;
-                saveAdminEditUserBtn.disabled = true;
+                $('saveAdminEditUserBtn').disabled = true;
                 try {
-                    await rtdbRequest(`/users/${key}.json`, 'PATCH', { displayName: newName, nameStyle: newStyle });
-                    const target = allUsers.find(u => u.key === key);
-                    if (target) { target.displayName = newName; target.nameStyle = newStyle; }
+                    await rtdbRequest('/users/' + key + '.json', 'PATCH', { displayName: newName, nameStyle: newStyle });
+                    const t = allUsers.find(u => u.key === key);
+                    if (t) { t.displayName = newName; t.nameStyle = newStyle; }
                     for (const l of allLinks.filter(x => x.authorId === key || x.createdBy === key)) {
-                        l.authorName = newName;
-                        l.authorNameStyle = newStyle;
-                        rtdbRequest(`/links/${l.id}.json`, 'PATCH', { authorName: newName, authorNameStyle: newStyle }).catch(() => {});
+                        l.authorName = newName; l.authorNameStyle = newStyle;
+                        rtdbRequest('/links/' + l.id + '.json', 'PATCH', { authorName: newName, authorNameStyle: newStyle }).catch(() => {});
                     }
                     if (currentUser && currentUser.uid === key) {
                         currentUser.displayName = newName;
@@ -2121,34 +1842,78 @@
                     renderLinks();
                     showToast('Name & Style aktualisiert!', 'success');
                 } catch { showToast('Fehler beim Speichern.', 'error'); }
-                finally { saveAdminEditUserBtn.disabled = false; }
+                finally { $('saveAdminEditUserBtn').disabled = false; }
             });
 
-            cancelAdminDeleteUserBtn.addEventListener('click', () => { pendingDeleteUserKey = null; adminDeleteUserModal.classList.add('hidden'); adminDeleteUserModal.classList.remove('flex'); });
-            confirmAdminDeleteUserBtn.addEventListener('click', async () => {
+            $('cancelAdminDeleteUserBtn').addEventListener('click', () => { pendingDeleteUserKey = null; $('adminDeleteUserModal').classList.add('hidden'); $('adminDeleteUserModal').classList.remove('flex'); });
+            $('confirmAdminDeleteUserBtn').addEventListener('click', async () => {
                 if (!isAdmin() || !pendingDeleteUserKey) return;
                 const key = pendingDeleteUserKey;
-                confirmAdminDeleteUserBtn.disabled = true;
+                $('confirmAdminDeleteUserBtn').disabled = true;
                 try {
-                    if (adminDeleteUserLinksCheckbox.checked) {
+                    if ($('adminDeleteUserLinksCheckbox').checked) {
                         for (const l of allLinks.filter(x => x.authorId === key || x.createdBy === key)) {
-                            await rtdbRequest(`/links/${l.id}.json`, 'DELETE');
+                            await rtdbRequest('/links/' + l.id + '.json', 'DELETE');
                         }
                         allLinks = allLinks.filter(x => x.authorId !== key && x.createdBy !== key);
                     }
-                    await rtdbRequest(`/users/${key}.json`, 'DELETE');
+                    await rtdbRequest('/users/' + key + '.json', 'DELETE');
                     allUsers = allUsers.filter(u => u.key !== key);
-                    adminUsersBadge.textContent = String(allUsers.length);
+                    $('adminUsersBadge').textContent = String(allUsers.length);
                     renderAdminUsers();
                     renderLinks();
                     showToast('Benutzerkonto gelöscht.', 'success');
                 } catch { showToast('Löschen fehlgeschlagen.', 'error'); }
-                finally { pendingDeleteUserKey = null; confirmAdminDeleteUserBtn.disabled = false; adminDeleteUserModal.classList.add('hidden'); adminDeleteUserModal.classList.remove('flex'); }
+                finally { pendingDeleteUserKey = null; $('confirmAdminDeleteUserBtn').disabled = false; $('adminDeleteUserModal').classList.add('hidden'); $('adminDeleteUserModal').classList.remove('flex'); }
             });
 
-            // Start
-            populateNameStyleSelect(registerNameStyle);
-            populateNameStyleSelect(adminEditUserStyle);
+            // Game Player Controls
+            $('gameCloseBtn').addEventListener('click', closeGamePlayer);
+            $('gameRestartBtn').addEventListener('click', () => {
+                if (!activeGameCode) return;
+                $('gamePlayerIframe').srcdoc = '';
+                setTimeout(() => { $('gamePlayerIframe').srcdoc = activeGameCode; }, 30);
+            });
+            $('gameFullscreenBtn').addEventListener('click', () => {
+                if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
+                const cont = $('gamePlayerContainer');
+                if (cont.requestFullscreen) {
+                    cont.requestFullscreen().catch(() => {
+                        cssFullscreenActive = !cssFullscreenActive;
+                        cont.className = cssFullscreenActive
+                            ? 'fixed inset-0 z-[70] w-screen h-screen rounded-none flex flex-col overflow-hidden bg-black'
+                            : 'glass-panel border border-cyber-cyan/40 rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in';
+                    });
+                } else {
+                    cssFullscreenActive = !cssFullscreenActive;
+                    cont.className = cssFullscreenActive
+                        ? 'fixed inset-0 z-[70] w-screen h-screen rounded-none flex flex-col overflow-hidden bg-black'
+                        : 'glass-panel border border-cyber-cyan/40 rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden shadow-2xl animate-fade-in';
+                }
+            });
+
+            // Backdrop & Escape zum Schließen aller Modals
+            window.addEventListener('click', (e) => {
+                if (!$('headerUserArea').contains(e.target)) $('userDropdown').classList.add('hidden');
+                if (e.target === $('authModal')) closeAuthModal();
+                if (e.target === $('linkModal')) closeLinkModal();
+                if (e.target === $('profileStyleModal')) closeProfileStyleModal();
+                if (e.target === $('gamePlayerModal')) closeGamePlayer();
+                if (e.target === $('deleteConfirmModal')) { $('deleteConfirmModal').classList.add('hidden'); $('deleteConfirmModal').classList.remove('flex'); }
+                if (e.target === $('adminEditUserModal')) closeAdminEdit();
+                if (e.target === $('adminDeleteUserModal')) { $('adminDeleteUserModal').classList.add('hidden'); $('adminDeleteUserModal').classList.remove('flex'); }
+            });
+            window.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape') return;
+                $('userDropdown').classList.add('hidden');
+                closeGamePlayer(); closeAuthModal(); closeLinkModal(); closeProfileStyleModal(); closeAdminEdit();
+                $('deleteConfirmModal').classList.add('hidden'); $('deleteConfirmModal').classList.remove('flex');
+                $('adminDeleteUserModal').classList.add('hidden'); $('adminDeleteUserModal').classList.remove('flex');
+            });
+
+            // Init
+            populateNameStyleSelect($('registerNameStyle'));
+            populateNameStyleSelect($('adminEditUserStyle'));
             updateRegisterPreview();
             currentUser = loadSession();
             renderCategoryFilters();
