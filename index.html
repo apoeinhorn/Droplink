@@ -2,20 +2,18 @@
 <html lang="de" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinkDrop — Hub, HTML Games & Shorts</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>LinkDrop — Hub &amp; HTML Games</title>
   <style>
     :root {
-      --bg: #070910;
-      --panel: rgba(16, 21, 36, 0.9);
-      --panel-solid: #101524;
-      --panel-2: #161d31;
-      --text: #eef3ff;
-      --muted: #9aa7c7;
-      --line: rgba(255, 255, 255, 0.1);
+      --bg: #05060c;
+      --panel: rgba(14, 19, 34, 0.76);
+      --panel-strong: rgba(16, 22, 40, 0.92);
+      --panel-2: rgba(22, 30, 52, 0.82);
+      --text: #f1f5ff;
+      --muted: #98a6c9;
+      --line: rgba(255, 255, 255, 0.11);
+      --line-bright: rgba(34, 211, 238, 0.35);
       --cyan: #22d3ee;
       --pink: #f472b6;
       --violet: #a855f7;
@@ -23,53 +21,144 @@
       --danger: #ef4444;
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
     body {
-      margin: 0;
-      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.18), transparent 40%),
-        radial-gradient(circle at 85% 10%, rgba(34, 211, 238, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 100%, rgba(244, 114, 182, 0.08), transparent 45%),
-        var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      position: relative;
+    }
+
+    /* Animierter Aurora- & Neon-Orb-Hintergrund + Perspektiv-Cyber-Grid (GPU-beschleunigt) */
+    .cyber-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(168, 85, 247, 0.24), transparent 70%),
+        radial-gradient(ellipse 60% 45% at 100% 10%, rgba(34, 211, 238, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 0% 85%, rgba(244, 114, 182, 0.14), transparent 65%),
+        #05060c;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(65px);
+      opacity: 0.42;
+      will-change: transform;
+    }
+    .orb-1 {
+      width: 340px; height: 340px;
+      top: -90px; left: -60px;
+      background: var(--violet);
+      animation: orbFloat1 18s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 320px; height: 320px;
+      top: 12%; right: -100px;
+      background: var(--cyan);
+      animation: orbFloat2 22s ease-in-out infinite alternate;
+    }
+    .orb-3 {
+      width: 280px; height: 280px;
+      bottom: -80px; left: 28%;
+      background: var(--pink);
+      animation: orbFloat3 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat1 {
+      from { transform: translate3d(0, 0, 0) scale(1); }
+      to { transform: translate3d(55px, 40px, 0) scale(1.12); }
+    }
+    @keyframes orbFloat2 {
+      from { transform: translate3d(0, 0, 0) scale(1.05); }
+      to { transform: translate3d(-50px, 60px, 0) scale(0.95); }
+    }
+    @keyframes orbFloat3 {
+      from { transform: translate3d(0, 0, 0) scale(0.95); }
+      to { transform: translate3d(40px, -45px, 0) scale(1.1); }
+    }
+
+    .cyber-grid {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(34, 211, 238, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
+      background-size: 46px 46px;
+      transform: perspective(600px) rotateX(56deg) scale(2.2) translateY(18%);
+      transform-origin: center top;
+      mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 45%, transparent 98%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 45%, transparent 98%);
     }
 
     .wrap {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 14px;
+      padding-left: max(14px, env(safe-area-inset-left, 0px));
+      padding-right: max(14px, env(safe-area-inset-right, 0px));
     }
 
+    /* Glassmorphism-Header */
     header {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 16px;
-      background: rgba(16, 21, 36, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(11, 15, 28, 0.72);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       position: sticky;
-      top: 8px;
+      top: max(10px, env(safe-area-inset-top, 0px));
       z-index: 30;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    .brand-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--violet), var(--cyan), var(--pink));
+      box-shadow: 0 0 18px rgba(34, 211, 238, 0.38);
+      flex-shrink: 0;
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 1.2rem;
-      letter-spacing: 0.3px;
-      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      font-weight: 900;
+      font-size: 1.28rem;
+      letter-spacing: 0.4px;
+      background: linear-gradient(90deg, #ffffff 0%, var(--cyan) 42%, var(--violet) 72%, var(--pink) 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
     }
 
     .row {
@@ -84,39 +173,53 @@
       color: var(--text);
       background: var(--panel-2);
       border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 12px;
+      border-radius: 11px;
+      padding: 8px 13px;
+      min-height: 40px;
       outline: none;
-      transition: border-color 0.2s ease, transform 0.1s ease, background-color 0.2s ease;
     }
 
     input:focus, select:focus, textarea:focus {
       border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
     }
 
     button {
       cursor: pointer;
       font-weight: 600;
-      min-height: 36px;
+      transition: border-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease, background 0.18s ease;
     }
 
     button:hover {
-      border-color: rgba(255, 255, 255, 0.28);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
     }
+    button:active { transform: scale(0.97); }
 
-    button:active {
-      transform: scale(0.98);
-    }
-
+    /* Shimmer-Primärbutton */
     .btn-primary {
-      background: linear-gradient(135deg, var(--violet), var(--cyan));
-      color: #05070d;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(120deg, var(--violet) 0%, var(--cyan) 50%, var(--pink) 100%);
+      background-size: 180% 180%;
+      color: #05070e;
+      font-weight: 800;
       border: none;
-      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(34, 211, 238, 0.25);
     }
-
+    .btn-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+      transform: translateX(-120%);
+      transition: transform 0.55s ease;
+      pointer-events: none;
+    }
+    .btn-primary:hover::after { transform: translateX(120%); }
     .btn-primary:hover {
-      filter: brightness(1.08);
+      box-shadow: 0 8px 24px rgba(168, 85, 247, 0.38);
+      transform: translateY(-1px);
     }
 
     .btn-danger {
@@ -124,161 +227,238 @@
       border-color: rgba(239, 68, 68, 0.45);
       color: #fecaca;
     }
+    .btn-danger:hover {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: rgba(239, 68, 68, 0.75);
+    }
+
+    /* Hero-Bereich & Live-Statistik-Leiste */
+    .hero {
+      margin: 18px 0 14px;
+      padding: 20px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background:
+        linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(34, 211, 238, 0.08) 55%, rgba(244, 114, 182, 0.11)),
+        rgba(12, 16, 30, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.2vw, 1.95rem);
+      font-weight: 900;
+      letter-spacing: -0.3px;
+      line-height: 1.15;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--cyan), var(--violet), var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      padding: 11px 13px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      background: rgba(8, 12, 24, 0.58);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      background: linear-gradient(90deg, #ffffff, var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-card.stat-games .stat-value {
+      background: linear-gradient(90deg, #f9a8d4, var(--violet));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-card.stat-likes .stat-value {
+      background: linear-gradient(90deg, #fda4af, var(--pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
 
     .badge {
-      font-size: 0.75rem;
-      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       color: var(--muted);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
     }
+
+    /* Farbcodierte Neon-Kategorie-Pills */
+    .cat-pill-game { background: rgba(236, 72, 153, 0.16); color: #f9a8d4; border-color: rgba(236, 72, 153, 0.42); }
+    .cat-pill-website { background: rgba(34, 211, 238, 0.14); color: #67e8f9; border-color: rgba(34, 211, 238, 0.4); }
+    .cat-pill-tiktok { background: linear-gradient(90deg, rgba(45, 212, 191, 0.16), rgba(244, 114, 182, 0.16)); color: #f0fdfa; border-color: rgba(45, 212, 191, 0.42); }
+    .cat-pill-instagram { background: linear-gradient(90deg, rgba(251, 146, 60, 0.18), rgba(236, 72, 153, 0.18)); color: #fed7aa; border-color: rgba(251, 146, 60, 0.45); }
+    .cat-pill-youtube { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border-color: rgba(239, 68, 68, 0.45); }
+    .cat-pill-discord { background: rgba(99, 102, 241, 0.2); color: #c7d2fe; border-color: rgba(99, 102, 241, 0.48); }
+    .cat-pill-other { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; border-color: rgba(148, 163, 184, 0.35); }
 
     .admin-pill {
       background: rgba(250, 204, 21, 0.16);
       color: var(--gold);
       border: 1px solid rgba(250, 204, 21, 0.45);
-      font-weight: 700;
+      box-shadow: 0 0 12px rgba(250, 204, 21, 0.18);
     }
 
     /* 6 Animierte Name-Styles */
-    .ns-default {
-      color: var(--text);
-    }
-
+    .ns-default { color: var(--text); }
     .ns-rainbow {
       background: linear-gradient(90deg, #ff595e, #ffca3a, #8ac926, #1982c4, #6a4c93, #ff595e);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: flow 3.5s linear infinite;
+      animation: nsFlow 4s linear infinite;
       font-weight: 700;
     }
-
     .ns-gold {
-      background: linear-gradient(90deg, #fde047, #f59e0b, #fef08a, #fde047);
+      background: linear-gradient(90deg, #fde047, #f59e0b, #fef08a);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: flow 4s linear infinite;
+      animation: nsFlow 3.5s linear infinite;
       font-weight: 700;
     }
-
     .ns-fire {
       background: linear-gradient(90deg, #fb7185, #f97316, #facc15, #fb7185);
       background-size: 200% auto;
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
-      animation: flow 2.8s linear infinite;
+      animation: nsFlow 2.8s linear infinite;
       font-weight: 700;
     }
-
     .ns-cyan {
       color: var(--cyan);
-      text-shadow: 0 0 10px rgba(34, 211, 238, 0.55);
+      text-shadow: 0 0 10px rgba(34, 211, 238, 0.5);
       font-weight: 700;
     }
-
     .ns-pink {
       color: var(--pink);
-      text-shadow: 0 0 10px rgba(244, 114, 182, 0.55);
+      text-shadow: 0 0 10px rgba(244, 114, 182, 0.5);
       font-weight: 700;
     }
+    @keyframes nsFlow { to { background-position: 200% center; } }
 
-    @keyframes flow {
-      to { background-position: 200% center; }
-    }
-
-    /* Hauptansichten Umschalter */
-    .mode-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 14px 0 12px;
-      align-items: center;
-    }
-
-    .mode-btn.active {
-      border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.12);
-    }
-
-    /* Filter & Steuerung */
     .controls {
       display: grid;
       grid-template-columns: 1fr auto auto auto;
       gap: 8px;
-      margin-bottom: 10px;
+      margin: 12px 0 10px;
     }
-
-    @media (max-width: 760px) {
-      .controls {
-        grid-template-columns: 1fr 1fr;
-      }
-      .controls input[type="search"] {
-        grid-column: 1 / -1;
-      }
+    @media (max-width: 720px) {
+      .controls { grid-template-columns: 1fr 1fr; }
+      .controls input[type="search"] { grid-column: 1 / -1; }
     }
 
     .cats {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 8px;
       margin-bottom: 12px;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
     }
-
     .cat-btn {
       white-space: nowrap;
-      font-size: 0.85rem;
-      padding: 7px 12px;
+      font-size: 0.84rem;
       border-radius: 999px;
+      padding: 7px 14px;
+      background: rgba(16, 22, 40, 0.72);
     }
-
     .cat-btn.active {
       border-color: var(--cyan);
-      color: var(--cyan);
-      background: rgba(34, 211, 238, 0.14);
+      color: #e0f9ff;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(34, 211, 238, 0.25));
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.24);
     }
 
-    /* Feed Layouts */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
     }
-
     .list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
     }
 
+    /* Glassmorphism-Karten mit Hover-Lift & Gradient-Border */
     .card {
-      border: 1px solid var(--line);
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 16px;
-      padding: 14px;
+      padding: 15px;
       background: var(--panel);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
-
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48), 0 0 22px rgba(34, 211, 238, 0.1);
+    }
     .card.pinned {
-      border-color: rgba(250, 204, 21, 0.55);
-      box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.18);
+      border-color: rgba(250, 204, 21, 0.65);
+      animation: pinnedGlow 3.2s ease-in-out infinite alternate;
+    }
+    @keyframes pinnedGlow {
+      from { box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 14px rgba(250, 204, 21, 0.2); }
+      to { box-shadow: 0 12px 30px rgba(0, 0, 0, 0.46), 0 0 26px rgba(250, 204, 21, 0.4); }
     }
 
     .card-top {
@@ -287,136 +467,143 @@
       gap: 8px;
       align-items: flex-start;
     }
-
-    .title {
-      margin: 0;
-      font-size: 1rem;
-      line-height: 1.3;
-      word-break: break-word;
-    }
-
+    .title { margin: 0; font-size: 1.03rem; font-weight: 700; word-break: break-word; }
     .desc {
       margin: 0;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       line-height: 1.45;
       word-break: break-word;
     }
-
     .meta {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--muted);
-      align-items: center;
+      padding-top: 2px;
     }
 
-    /* Vertikaler Shorts-Feed */
-    .shorts-wrap {
-      max-width: 440px;
-      margin: 0 auto;
-      height: 76vh;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      padding-right: 2px;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    .short-card {
-      position: relative;
-      flex: 0 0 100%;
-      height: 100%;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      border-radius: 20px;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      background: #000;
-    }
-
-    .short-card video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      cursor: pointer;
-    }
-
-    .short-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 18px 86px 18px 16px;
-      background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-      pointer-events: none;
-    }
-
-    .short-actions {
-      position: absolute;
-      right: 12px;
-      bottom: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 2;
-    }
-
-    .short-actions button {
-      background: rgba(16, 21, 36, 0.82);
-      backdrop-filter: blur(8px);
-      font-size: 0.82rem;
-      padding: 8px 10px;
-    }
-
-    /* Modals */
+    /* Modals mit weicher Einblend-Animation & starkem Blur */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 5, 12, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
       z-index: 60;
     }
-
     .modal-backdrop.open {
       display: flex;
+      animation: backdropFade 0.18s ease;
+    }
+    @keyframes backdropFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     .modal {
       width: 100%;
       max-width: 560px;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
-      background: var(--panel-solid);
-      border: 1px solid var(--line);
+      background: var(--panel-strong);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 18px;
-      padding: 16px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: modalPop 0.2s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .modal.wide {
-      max-width: 960px;
+    .modal.wide { max-width: 960px; }
+    .modal.editor-wide { max-width: 1020px; }
+
+    .modal.fullscreen {
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal.fullscreen iframe.game-frame {
+      flex: 1;
+      height: auto;
     }
 
     .field {
       display: flex;
       flex-direction: column;
       gap: 5px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-
-    .field label {
-      font-size: 0.85rem;
+    .hint {
+      font-size: 0.78rem;
       color: var(--muted);
-      font-weight: 500;
     }
 
+    /* Code-Editor & Live-Vorschau Split-Layout */
+    .game-mode-switch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .game-mode-btn.active {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+    }
+    .code-preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: stretch;
+    }
+    @media (max-width: 780px) {
+      .code-preview-grid { grid-template-columns: 1fr; }
+    }
+    .code-pane, .preview-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .pane-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    textarea.code-editor {
+      width: 100%;
+      min-height: 320px;
+      resize: vertical;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      font-size: 0.82rem;
+      line-height: 1.45;
+      tab-size: 2;
+      background: #070a13;
+      color: #e2e8f0;
+    }
+    iframe.preview-frame {
+      width: 100%;
+      height: 320px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #070910;
+    }
     iframe.game-frame {
       width: 100%;
       height: 65vh;
@@ -425,37 +612,46 @@
       background: #000;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
-      bottom: 18px;
+      bottom: max(18px, env(safe-area-inset-bottom, 0px));
       right: 18px;
-      background: var(--panel-2);
+      background: rgba(16, 22, 42, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--cyan);
-      color: var(--text);
-      padding: 10px 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), 0 0 16px rgba(34, 211, 238, 0.2);
+      padding: 11px 16px;
       border-radius: 12px;
       z-index: 90;
       display: none;
       font-size: 0.9rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      max-width: calc(100vw - 36px);
     }
-
-    .toast.show {
-      display: block;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .toast.show { display: block; animation: modalPop 0.18s ease; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
+  <div class="cyber-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="cyber-grid" aria-hidden="true"></div>
+
   <div class="wrap">
     <!-- Header ohne grüne Status-Anzeige -->
     <header>
       <div class="row">
-        <span class="brand">LinkDrop</span>
+        <div class="brand-wrap">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#05070e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+          </span>
+          <span class="brand">LinkDrop</span>
+        </div>
         <span id="adminBadge" class="badge admin-pill hidden">Admin</span>
       </div>
       <div class="row" id="authArea">
@@ -470,49 +666,65 @@
       </div>
     </header>
 
-    <!-- Hauptansichten -->
-    <div class="mode-bar">
-      <button id="modeFeedBtn" class="mode-btn active">Feed (Links &amp; Spiele)</button>
-      <button id="modeShortsBtn" class="mode-btn">Shorts <span id="shortsCount" class="badge">0</span></button>
-      <button id="muteToggleBtn" class="hidden">Ton: Aus</button>
-    </div>
+    <!-- Hero-Bereich mit Live-Statistik-Leiste -->
+    <section class="hero" aria-label="Übersicht">
+      <div class="hero-top">
+        <div>
+          <h1 class="hero-title">Entdecke &amp; teile <span>Links &amp; HTML-Games</span></h1>
+          <p class="hero-sub">Dein Cyberpunk-Hub für Websites, Creator-Links und direkt spielbare Browser-Games bis 10 MB.</p>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Einträge</span>
+        </div>
+        <div class="stat-card stat-games">
+          <span class="stat-value" id="statGames">0</span>
+          <span class="stat-label">HTML-Spiele</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="statClicks">0</span>
+          <span class="stat-label">Klicks</span>
+        </div>
+        <div class="stat-card stat-likes">
+          <span class="stat-value" id="statLikes">0</span>
+          <span class="stat-label">Likes</span>
+        </div>
+      </div>
+    </section>
 
-    <!-- Feed Ansicht -->
-    <section id="feedSection">
+    <!-- Hauptbereich -->
+    <main id="feedSection">
       <div class="controls">
-        <input id="searchInput" type="search" placeholder="Suche nach Titel, Beschreibung, Kategorie oder Ersteller..." />
-        <select id="typeFilter">
+        <input id="searchInput" type="search" placeholder="Suche nach Titel, Tag oder Ersteller..." />
+        <select id="typeFilter" aria-label="Typ filtern">
           <option value="all">Alle Typen</option>
           <option value="link">Nur Links</option>
           <option value="game">Nur HTML-Spiele</option>
-          <option value="short">Nur Shorts</option>
         </select>
-        <select id="sortSelect">
+        <select id="sortSelect" aria-label="Sortierung">
           <option value="new">Neueste</option>
           <option value="clicks">Meiste Klicks</option>
           <option value="likes">Meiste Likes</option>
         </select>
-        <button id="viewToggleBtn">Ansicht: Grid</button>
+        <button id="viewToggleBtn" type="button">Ansicht: Grid</button>
       </div>
+
       <div class="cats" id="categoryBar"></div>
       <div id="itemsContainer" class="grid"></div>
-      <div class="row" style="justify-content: center; margin-top: 16px;">
-        <button id="loadMoreBtn" class="hidden">Mehr laden</button>
+
+      <div class="row" style="justify-content:center; margin-top:16px;">
+        <button id="loadMoreBtn" type="button" class="hidden">Mehr laden</button>
       </div>
-    </section>
+    </main>
 
-    <!-- Shorts Ansicht -->
-    <section id="shortsSection" class="hidden">
-      <div id="shortsContainer" class="shorts-wrap"></div>
-    </section>
-
-    <!-- Admin Cockpit -->
-    <section id="adminSection" class="card hidden" style="margin-top: 20px;">
+    <!-- Admin-Cockpit -->
+    <section id="adminSection" class="card hidden" style="margin-top:20px;">
       <div class="card-top">
         <h2 class="title">Admin-Cockpit (apoeinhornki@gmail.com)</h2>
-        <button id="closeAdminBtn">Schließen</button>
+        <button id="closeAdminBtn" type="button">Schließen</button>
       </div>
-      <p class="desc">Als Admin kannst du alle Beiträge (Links, Spiele, Shorts) pinnen, bearbeiten und löschen sowie Benutzerkonten verwalten.</p>
       <div id="adminUsersList" class="list"></div>
     </section>
   </div>
@@ -520,22 +732,22 @@
   <!-- Auth Modal -->
   <div id="authModal" class="modal-backdrop">
     <div class="modal">
-      <div class="card-top" style="margin-bottom: 12px;">
+      <div class="card-top" style="margin-bottom:10px;">
         <h3 class="title" id="authTitle">Anmelden</h3>
         <button type="button" data-close="authModal">✕</button>
       </div>
       <form id="authForm">
-        <div class="field" id="nameField" style="display: none;">
+        <div class="field" id="nameField" style="display:none;">
           <label for="authName">Anzeigename</label>
-          <input id="authName" type="text" maxlength="32" placeholder="Dein Name" />
+          <input id="authName" type="text" maxlength="32" />
         </div>
         <div class="field">
           <label for="authEmail">E-Mail</label>
-          <input id="authEmail" type="email" required placeholder="name@example.com" />
+          <input id="authEmail" type="email" required />
         </div>
         <div class="field">
           <label for="authPass">Passwort</label>
-          <input id="authPass" type="password" required minlength="6" placeholder="Mindestens 6 Zeichen" />
+          <input id="authPass" type="password" required minlength="6" />
         </div>
         <div class="row">
           <button type="submit" class="btn-primary" id="authSubmitBtn">Einloggen</button>
@@ -545,10 +757,10 @@
     </div>
   </div>
 
-  <!-- Beitrag erstellen / bearbeiten Modal -->
+  <!-- Beitrag / HTML-Spiel Modal -->
   <div id="postModal" class="modal-backdrop">
-    <div class="modal">
-      <div class="card-top" style="margin-bottom: 12px;">
+    <div class="modal" id="postModalBox">
+      <div class="card-top" style="margin-bottom:10px;">
         <h3 class="title" id="postModalTitle">Beitrag erstellen</h3>
         <button type="button" data-close="postModal">✕</button>
       </div>
@@ -557,9 +769,8 @@
         <div class="field">
           <label for="postKind">Typ</label>
           <select id="postKind">
-            <option value="link">Link</option>
-            <option value="game">HTML-Spiel (.html, max. 600 KB)</option>
-            <option value="short">Kurzvideo / Short (URL oder .mp4/.webm bis 2 MB)</option>
+            <option value="link">Normaler Link</option>
+            <option value="game">HTML-Spiel (.html oder Code, max. 10 MB)</option>
           </select>
         </div>
         <div class="field">
@@ -571,29 +782,55 @@
             <option value="YouTube">YouTube</option>
             <option value="Discord">Discord</option>
             <option value="HTML Game">HTML Game</option>
-            <option value="Shorts">Shorts</option>
             <option value="Sonstiges">Sonstiges</option>
           </select>
         </div>
         <div class="field">
           <label for="postTitle">Titel</label>
-          <input id="postTitle" type="text" required maxlength="80" placeholder="Titel des Beitrags" />
+          <input id="postTitle" type="text" required maxlength="80" />
         </div>
         <div class="field" id="urlField">
-          <label for="postUrl" id="urlLabel">URL (https://...)</label>
-          <input id="postUrl" type="url" placeholder="https://example.com" />
+          <label for="postUrl">URL (https://...)</label>
+          <input id="postUrl" type="url" placeholder="https://..." />
         </div>
+
+        <!-- HTML-Spiel Upload oder Code-Editor mit Live-Vorschau -->
         <div class="field hidden" id="htmlFileField">
-          <label for="postHtmlFile">HTML-Datei hochladen (max. 600 KB)</label>
-          <input id="postHtmlFile" type="file" accept=".html,.htm,text/html" />
+          <div class="game-mode-switch" role="tablist" aria-label="HTML-Spiel Quelle">
+            <button type="button" id="gameModeFileBtn" class="game-mode-btn active">Datei hochladen (.html, max. 10 MB)</button>
+            <button type="button" id="gameModeCodeBtn" class="game-mode-btn">Code einfügen &amp; Live-Vorschau</button>
+          </div>
+
+          <div id="gameFilePane">
+            <label for="postHtmlFile">HTML-Datei auswählen (max. 10 MB)</label>
+            <input id="postHtmlFile" type="file" accept=".html,.htm,text/html" />
+            <span id="htmlSizeHint" class="hint"></span>
+          </div>
+
+          <div id="gameCodePane" class="hidden">
+            <div class="code-preview-grid">
+              <div class="code-pane">
+                <div class="pane-head">
+                  <span>HTML / CSS / JS Code</span>
+                  <span id="codeByteHint" class="hint">0,0 KB / 10 MB</span>
+                </div>
+                <textarea id="postHtmlCode" class="code-editor" spellcheck="false" placeholder="<!DOCTYPE html>, HTML-Snippet oder reinen JavaScript-Code einfügen..."></textarea>
+              </div>
+              <div class="preview-pane">
+                <div class="pane-head">
+                  <span>Live-Vorschau</span>
+                  <button type="button" id="refreshPreviewBtn" style="padding:4px 10px; min-height:auto; font-size:0.78rem;">Vorschau aktualisieren</button>
+                </div>
+                <iframe id="codePreviewFrame" class="preview-frame" sandbox="allow-scripts"></iframe>
+              </div>
+            </div>
+            <span class="hint">Snippets und reiner JavaScript-Code werden beim Vorschau-Laden und Speichern automatisch in ein vollständiges HTML5-Dokument umgewandelt.</span>
+          </div>
         </div>
-        <div class="field hidden" id="videoFileField">
-          <label for="postVideoFile">Video-Datei hochladen (.mp4/.webm, max. 2 MB als DataURL)</label>
-          <input id="postVideoFile" type="file" accept="video/mp4,video/webm,.mp4,.webm" />
-        </div>
+
         <div class="field">
           <label for="postDesc">Beschreibung</label>
-          <textarea id="postDesc" rows="3" maxlength="240" placeholder="Kurze Beschreibung..."></textarea>
+          <textarea id="postDesc" rows="3" maxlength="240"></textarea>
         </div>
         <button type="submit" class="btn-primary">Speichern</button>
       </form>
@@ -603,7 +840,7 @@
   <!-- Name-Style Modal -->
   <div id="styleModal" class="modal-backdrop">
     <div class="modal">
-      <div class="card-top" style="margin-bottom: 12px;">
+      <div class="card-top" style="margin-bottom:10px;">
         <h3 class="title">Name-Style wählen</h3>
         <button type="button" data-close="styleModal">✕</button>
       </div>
@@ -618,23 +855,22 @@
           <option value="ns-pink">Neon-Pink</option>
         </select>
       </div>
-      <div class="field">
-        <label>Vorschau</label>
-        <div class="card" style="padding: 12px;">
-          <span id="stylePreview" class="ns-default" style="font-size: 1.05rem;">Vorschau Name</span>
-        </div>
+      <div class="card" style="margin-bottom:12px;">
+        <span class="hint">Live-Vorschau:</span>
+        <strong id="stylePreview" class="ns-default" style="font-size:1.1rem;">Dein Name</strong>
       </div>
-      <button type="button" id="saveStyleBtn" class="btn-primary">Übernehmen</button>
+      <button id="saveStyleBtn" type="button" class="btn-primary">Übernehmen</button>
     </div>
   </div>
 
-  <!-- HTML-Spiele-Player Modal -->
+  <!-- Spiele-Player Modal -->
   <div id="gameModal" class="modal-backdrop">
-    <div class="modal wide">
-      <div class="card-top" style="margin-bottom: 10px;">
+    <div class="modal wide" id="gameModalBox">
+      <div class="card-top" style="margin-bottom:10px;">
         <h3 class="title" id="gameModalTitle">Spiel</h3>
         <div class="row">
-          <button type="button" id="reloadGameBtn">Neu starten</button>
+          <button id="reloadGameBtn" type="button">Neu starten</button>
+          <button id="fullscreenGameBtn" type="button">Vollbild</button>
           <button type="button" data-close="gameModal">Schließen</button>
         </div>
       </div>
@@ -648,17 +884,14 @@
     const DB_URL = "https://trinken-d1e80-default-rtdb.europe-west1.firebasedatabase.app";
     const ADMIN_EMAIL = "apoeinhornki@gmail.com";
     const PAGE_SIZE = 12;
-    const MAX_HTML_BYTES = 600 * 1024;
-    const MAX_VIDEO_BYTES = 2 * 1024 * 1024;
-    const CATEGORIES = ["Alle", "Shorts", "HTML Game", "Website", "TikTok", "Instagram", "YouTube", "Discord", "Sonstiges"];
+    const MAX_HTML_BYTES = 10 * 1024 * 1024;
+    const CATEGORIES = ["Alle", "HTML Game", "Website", "TikTok", "Instagram", "YouTube", "Discord", "Sonstiges"];
 
     const state = {
       links: [],
       users: {},
       session: null,
       authRegister: false,
-      mode: "feed",
-      muted: true,
       category: "Alle",
       type: "all",
       sort: "new",
@@ -666,16 +899,14 @@
       view: localStorage.getItem("ld_view") || "grid",
       limit: PAGE_SIZE,
       activeGameHtml: "",
-      observer: null
+      gameInputMode: "file",
+      previewTimer: null
     };
 
     const $ = (id) => document.getElementById(id);
 
-    /**
-     * XSS-Schutz: Maskiert HTML-Sonderzeichen für sicheres Rendering.
-     */
-    function esc(str = "") {
-      return String(str).replace(/[&<>"']/g, (m) => ({
+    function esc(str) {
+      return String(str == null ? "" : str).replace(/[&<>"']/g, (m) => ({
         "&": "&amp;",
         "<": "&lt;",
         ">": "&gt;",
@@ -686,7 +917,8 @@
 
     function toast(msg) {
       const el = $("toast");
-      el.textContent = msg;
+      if (!el) return;
+      el.textContent = String(msg || "");
       el.classList.add("show");
       clearTimeout(toast._t);
       toast._t = setTimeout(() => el.classList.remove("show"), 2600);
@@ -697,7 +929,7 @@
     }
 
     function isAdmin() {
-      return (state.session?.email || "").trim().toLowerCase() === ADMIN_EMAIL;
+      return String(state.session?.email || "").trim().toLowerCase() === ADMIN_EMAIL;
     }
 
     function canManage(item) {
@@ -705,38 +937,28 @@
       return isAdmin() || emailKey(item.authorEmail) === emailKey(state.session.email);
     }
 
-    /**
-     * SHA-256 Hashing mit sicherem Fallback für Umgebungen ohne crypto.subtle (z. B. iOS Safari HTTP).
-     */
     async function sha256(text) {
       try {
         if (window.crypto && window.crypto.subtle) {
-          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-          return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+          const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(text)));
+          return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
         }
       } catch (e) {
-        console.warn("crypto.subtle nicht verfügbar, nutze Fallback:", e.message);
+        // Fallback für Umgebungen ohne crypto.subtle (z. B. iOS Safari HTTP/iFrame)
       }
-      let h1 = 0xdeadbeef ^ text.length;
-      let h2 = 0x41c6ce57 ^ text.length;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text.charCodeAt(i);
-        h1 = Math.imul(h1 ^ ch, 2654435761);
-        h2 = Math.imul(h2 ^ ch, 1597334677);
+      const s = String(text);
+      let h = 0;
+      for (let i = 0; i < s.length; i++) {
+        h = (Math.imul(31, h) + s.charCodeAt(i)) | 0;
       }
-      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
-      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
-      return "fb_" + (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
+      return "fb_" + (h >>> 0).toString(16);
     }
 
-    /**
-     * Firebase Realtime Database REST API Helper.
-     */
     async function rtdb(path, method = "GET", data = null) {
       const opts = { method, headers: { "Content-Type": "application/json" } };
       if (data !== null) opts.body = JSON.stringify(data);
-      const res = await fetch(`${DB_URL}${path}.json`, opts);
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const res = await fetch(DB_URL + path + ".json", opts);
+      if (!res.ok) throw new Error("HTTP " + res.status);
       return res.json();
     }
 
@@ -749,25 +971,145 @@
       }
     }
 
-    function fileToDataUrl(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result || ""));
-        reader.onerror = () => reject(new Error("Datei konnte nicht gelesen werden."));
-        reader.readAsDataURL(file);
-      });
+    function getCategoryPillClass(cat) {
+      switch (String(cat || "").trim()) {
+        case "HTML Game": return "cat-pill-game";
+        case "Website": return "cat-pill-website";
+        case "TikTok": return "cat-pill-tiktok";
+        case "Instagram": return "cat-pill-instagram";
+        case "YouTube": return "cat-pill-youtube";
+        case "Discord": return "cat-pill-discord";
+        default: return "cat-pill-other";
+      }
+    }
+
+    function updateHeroStats() {
+      const total = state.links.length;
+      const games = state.links.filter((l) => (l.kind || "link") === "game").length;
+      const clicks = state.links.reduce((sum, l) => sum + Number(l.clicks || 0), 0);
+      const likes = state.links.reduce((sum, l) => sum + Number(l.likes || 0), 0);
+      if ($("statTotal")) $("statTotal").textContent = String(total);
+      if ($("statGames")) $("statGames").textContent = String(games);
+      if ($("statClicks")) $("statClicks").textContent = String(clicks);
+      if ($("statLikes")) $("statLikes").textContent = String(likes);
+    }
+
+    function utf8ByteLength(str) {
+      const s = String(str || "");
+      if (typeof TextEncoder !== "undefined") {
+        return new TextEncoder().encode(s).length;
+      }
+      return s.length;
     }
 
     /**
-     * Synchronisiert Links & Benutzer alle 6 Sekunden und prüft auf gesperrte Accounts.
+     * Wandelt HTML-Snippets oder reines JavaScript sicher in ein vollständiges HTML5-Dokument um.
+     * Verwendet niemals ein rohes schließendes script-Tag im Inline-JS.
      */
+    function convertCodeToHtmlDocument(rawCode) {
+      const code = String(rawCode || "").trim();
+      if (!code) return "";
+      if (/<!doctype\s+html/i.test(code) || /<html[\s>]/i.test(code)) {
+        return code;
+      }
+
+      const openScript = "<" + "script>";
+      const closeScript = "<" + "/script>";
+      const hasHtmlTags = /<\/?[a-z][\s\S]*?>/i.test(code);
+
+      const bodyContent = hasHtmlTags
+        ? code
+        : [
+            '<canvas id="game" width="640" height="360" style="max-width:100%;border-radius:10px;background:#0f1423;"></canvas>',
+            openScript,
+            "try {",
+            code,
+            "} catch (err) {",
+            '  document.body.insertAdjacentHTML("beforeend", "<pre style=\\"color:#fca5a5;padding:12px;white-space:pre-wrap;\\">" + String((err && err.message) || err) + "</pre>");',
+            "}",
+            closeScript
+          ].join("\n");
+
+      return [
+        "<!DOCTYPE html>",
+        '<html lang="de">',
+        "<head>",
+        '  <meta charset="UTF-8" />',
+        '  <meta name="viewport" content="width=device-width, initial-scale=1.0" />',
+        "  <title>HTML Game</title>",
+        "  <style>",
+        "    html, body { margin: 0; padding: 12px; min-height: 100%; background: #070910; color: #eef3ff; font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; box-sizing: border-box; }",
+        "  </style>",
+        "</head>",
+        "<body>",
+        bodyContent,
+        "</body>",
+        "</html>"
+      ].join("\n");
+    }
+
+    function updateCodeByteHint() {
+      const el = $("codeByteHint");
+      const area = $("postHtmlCode");
+      if (!el || !area) return;
+      const converted = convertCodeToHtmlDocument(area.value);
+      const bytes = utf8ByteLength(converted);
+      let sizeText;
+      if (bytes >= 1024 * 1024) {
+        sizeText = (bytes / (1024 * 1024)).toFixed(2).replace(".", ",") + " MB";
+      } else {
+        sizeText = (bytes / 1024).toFixed(1).replace(".", ",") + " KB";
+      }
+      el.textContent = sizeText + " / 10 MB";
+      el.style.color = bytes > MAX_HTML_BYTES ? "#fca5a5" : "";
+    }
+
+    function renderCodePreview() {
+      const frame = $("codePreviewFrame");
+      const area = $("postHtmlCode");
+      if (!frame || !area) return;
+      const raw = area.value || "";
+      if (!raw.trim()) {
+        frame.srcdoc = "<!DOCTYPE html><html><body style='background:#070910;color:#9aa7c7;font-family:system-ui;display:flex;align-items:center;justify-content:center;height:100vh;margin:0;padding:12px;text-align:center;'>Code eingeben für Live-Vorschau…</body></html>";
+        return;
+      }
+      frame.srcdoc = convertCodeToHtmlDocument(raw);
+    }
+
+    function scheduleCodePreview() {
+      updateCodeByteHint();
+      clearTimeout(state.previewTimer);
+      state.previewTimer = setTimeout(renderCodePreview, 250);
+    }
+
+    function setGameInputMode(mode) {
+      state.gameInputMode = mode === "code" ? "code" : "file";
+      const isCode = state.gameInputMode === "code";
+      const isGame = $("postKind")?.value === "game";
+      const modalBox = $("postModalBox");
+      if (modalBox) {
+        modalBox.classList.toggle("editor-wide", isCode && isGame);
+      }
+      $("gameModeFileBtn")?.classList.toggle("active", !isCode);
+      $("gameModeCodeBtn")?.classList.toggle("active", isCode);
+      $("gameFilePane")?.classList.toggle("hidden", isCode);
+      $("gameCodePane")?.classList.toggle("hidden", !isCode);
+
+      if (isCode && isGame) {
+        updateCodeByteHint();
+        renderCodePreview();
+      } else {
+        clearTimeout(state.previewTimer);
+        if ($("codePreviewFrame")) $("codePreviewFrame").srcdoc = "";
+      }
+    }
+
     async function syncAll() {
       try {
-        const [linksRaw, usersRaw] = await Promise.all([
-          rtdb("/links"),
-          rtdb("/users")
-        ]);
-        state.links = Object.entries(linksRaw || {}).map(([id, v]) => ({ id, ...(v || {}) }));
+        const [linksRaw, usersRaw] = await Promise.all([rtdb("/links"), rtdb("/users")]);
+        state.links = Object.entries(linksRaw || {})
+          .map(([id, v]) => ({ id, ...(v || {}) }))
+          .filter((item) => item.kind !== "short");
         state.users = usersRaw || {};
 
         if (state.session) {
@@ -775,53 +1117,42 @@
           if (me && me.banned) {
             state.session = null;
             localStorage.removeItem("ld_session");
-            toast("Dein Account wurde gesperrt und abgemeldet.");
+            toast("Account wurde gesperrt.");
           } else if (me) {
             state.session.name = me.name || state.session.name;
             state.session.nameStyle = me.nameStyle || "ns-default";
-            localStorage.setItem("ld_session", JSON.stringify(state.session));
           }
         }
         render();
-      } catch (err) {
-        console.warn("Sync fehlgeschlagen:", err.message);
+      } catch (e) {
+        console.warn("Sync fehlgeschlagen:", e && e.message ? e.message : e);
       }
     }
 
     function renderAuth() {
       const loggedIn = Boolean(state.session);
-      $("authArea").classList.toggle("hidden", loggedIn);
-      $("userArea").classList.toggle("hidden", !loggedIn);
-      $("adminBadge").classList.toggle("hidden", !isAdmin());
-      $("adminBtn").classList.toggle("hidden", !isAdmin());
-      if (!isAdmin()) $("adminSection").classList.add("hidden");
+      $("authArea")?.classList.toggle("hidden", loggedIn);
+      $("userArea")?.classList.toggle("hidden", !loggedIn);
+      $("adminBadge")?.classList.toggle("hidden", !isAdmin());
+      $("adminBtn")?.classList.toggle("hidden", !isAdmin());
+      if (!isAdmin()) $("adminSection")?.classList.add("hidden");
 
-      if (loggedIn) {
-        const lbl = $("currentUserLabel");
-        lbl.className = `badge ${state.session.nameStyle || "ns-default"}`;
+      const lbl = $("currentUserLabel");
+      if (loggedIn && lbl) {
+        lbl.className = "badge " + (state.session.nameStyle || "ns-default");
         lbl.textContent = state.session.name || state.session.email;
       }
     }
 
-    function renderMode() {
-      const isShorts = state.mode === "shorts";
-      $("modeFeedBtn").classList.toggle("active", !isShorts);
-      $("modeShortsBtn").classList.toggle("active", isShorts);
-      $("feedSection").classList.toggle("hidden", isShorts);
-      $("shortsSection").classList.toggle("hidden", !isShorts);
-      $("muteToggleBtn").classList.toggle("hidden", !isShorts);
-      $("muteToggleBtn").textContent = state.muted ? "Ton: Aus" : "Ton: An";
-
-      const shortsCount = state.links.filter((l) => l.kind === "short").length;
-      $("shortsCount").textContent = String(shortsCount);
-    }
-
     function renderCategories() {
-      $("categoryBar").innerHTML = CATEGORIES.map((cat) => {
+      const bar = $("categoryBar");
+      if (!bar) return;
+      bar.innerHTML = CATEGORIES.map((cat) => {
         const count = cat === "Alle"
           ? state.links.length
           : state.links.filter((l) => l.category === cat).length;
-        return `<button type="button" class="cat-btn ${state.category === cat ? "active" : ""}" data-cat="${esc(cat)}">${esc(cat)} (${count})</button>`;
+        const activeClass = state.category === cat ? "active" : "";
+        return '<button type="button" class="cat-btn ' + activeClass + '" data-cat="' + esc(cat) + '">' + esc(cat) + " (" + count + ")</button>";
       }).join("");
     }
 
@@ -831,7 +1162,7 @@
         if (state.category !== "Alle" && item.category !== state.category) return false;
         if (state.type !== "all" && (item.kind || "link") !== state.type) return false;
         if (q) {
-          const hay = `${item.title || ""} ${item.description || ""} ${item.authorName || ""} ${item.category || ""}`.toLowerCase();
+          const hay = [item.title, item.description, item.authorName, item.category].join(" ").toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -839,199 +1170,119 @@
 
       list.sort((a, b) => {
         if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
-        if (state.sort === "clicks") return (Number(b.clicks) || 0) - (Number(a.clicks) || 0);
-        if (state.sort === "likes") return (Number(b.likes) || 0) - (Number(a.likes) || 0);
-        return (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0);
+        if (state.sort === "clicks") return (b.clicks || 0) - (a.clicks || 0);
+        if (state.sort === "likes") return (b.likes || 0) - (a.likes || 0);
+        return (b.createdAt || 0) - (a.createdAt || 0);
       });
       return list;
     }
 
     function renderFeed() {
       const container = $("itemsContainer");
+      if (!container) return;
       container.className = state.view === "list" ? "list" : "grid";
-      $("viewToggleBtn").textContent = `Ansicht: ${state.view === "list" ? "Liste" : "Grid"}`;
+      if ($("viewToggleBtn")) {
+        $("viewToggleBtn").textContent = "Ansicht: " + (state.view === "list" ? "Liste" : "Grid");
+      }
 
       const filtered = getFilteredLinks();
       const visible = filtered.slice(0, state.limit);
 
       if (!visible.length) {
-        container.innerHTML = `<div class="card"><p class="desc">Keine passenden Einträge gefunden.</p></div>`;
-        $("loadMoreBtn").classList.add("hidden");
+        container.innerHTML = '<div class="card"><p class="desc">Keine passenden Einträge gefunden.</p></div>';
+        $("loadMoreBtn")?.classList.add("hidden");
         return;
       }
 
       container.innerHTML = visible.map((item) => {
         const owner = state.users[emailKey(item.authorEmail || "")];
-        const styleClass = owner?.nameStyle || item.authorStyle || "ns-default";
+        const styleClass = (owner && owner.nameStyle) || item.authorStyle || "ns-default";
         const kind = item.kind || "link";
 
-        let actionBtn = `<button type="button" class="btn-primary" data-open="${esc(item.id)}">Öffnen</button>`;
-        if (kind === "game" && item.htmlCode) {
-          actionBtn = `<button type="button" class="btn-primary" data-play="${esc(item.id)}">Spielen</button>`;
-        } else if (kind === "short") {
-          actionBtn = `<button type="button" class="btn-primary" data-short="${esc(item.id)}">In Shorts ansehen</button>`;
-        }
+        const actionBtn = (kind === "game" && item.htmlCode)
+          ? '<button type="button" class="btn-primary" data-play="' + esc(item.id) + '">Spielen</button>'
+          : '<button type="button" class="btn-primary" data-open="' + esc(item.id) + '">Öffnen</button>';
 
-        return `
-          <article class="card ${item.pinned ? "pinned" : ""}">
-            <div class="card-top">
-              <div>
-                <div class="row" style="gap: 6px; margin-bottom: 6px;">
-                  <span class="badge">${esc(item.category || kind)}</span>
-                  ${item.pinned ? `<span class="badge admin-pill">Angepinnt</span>` : ""}
-                </div>
-                <h3 class="title">${esc(item.title || "Ohne Titel")}</h3>
-              </div>
-            </div>
-            <p class="desc">${esc(item.description || "")}</p>
-            <div class="meta">
-              <span class="${esc(styleClass)}">${esc(item.authorName || "Anonym")}</span>
-              <span>👁 ${Number(item.clicks || 0)}</span>
-              <span>❤ ${Number(item.likes || 0)}</span>
-            </div>
-            <div class="row">
-              ${actionBtn}
-              <button type="button" data-like="${esc(item.id)}">Like</button>
-              ${isAdmin() ? `<button type="button" data-pin="${esc(item.id)}">${item.pinned ? "Unpin" : "Pin"}</button>` : ""}
-              ${canManage(item) ? `<button type="button" data-edit="${esc(item.id)}">Bearbeiten</button>` : ""}
-              ${canManage(item) ? `<button type="button" class="btn-danger" data-del="${esc(item.id)}">Löschen</button>` : ""}
-            </div>
-          </article>
-        `;
+        return (
+          '<article class="card ' + (item.pinned ? "pinned" : "") + '">' +
+            '<div class="card-top"><div>' +
+              '<span class="badge ' + getCategoryPillClass(item.category || kind) + '">' + esc(item.category || kind) + "</span>" +
+              (item.pinned ? ' <span class="badge admin-pill">Angepinnt</span>' : "") +
+              '<h3 class="title" style="margin-top:8px;">' + esc(item.title) + "</h3>" +
+            "</div></div>" +
+            '<p class="desc">' + esc(item.description || "") + "</p>" +
+            '<div class="meta">' +
+              '<span class="' + esc(styleClass) + '">' + esc(item.authorName || "Anonym") + "</span>" +
+              "<span>👁 " + Number(item.clicks || 0) + "</span>" +
+              "<span>❤ " + Number(item.likes || 0) + "</span>" +
+            "</div>" +
+            '<div class="row">' +
+              actionBtn +
+              '<button type="button" data-like="' + esc(item.id) + '">Like</button>' +
+              '<button type="button" data-share="' + esc(item.id) + '">Teilen</button>' +
+              (isAdmin() ? '<button type="button" data-pin="' + esc(item.id) + '">' + (item.pinned ? "Unpin" : "Pin") + "</button>" : "") +
+              (canManage(item) ? '<button type="button" data-edit="' + esc(item.id) + '">Bearbeiten</button>' : "") +
+              (canManage(item) ? '<button type="button" class="btn-danger" data-del="' + esc(item.id) + '">Löschen</button>' : "") +
+            "</div>" +
+          "</article>"
+        );
       }).join("");
 
-      $("loadMoreBtn").classList.toggle("hidden", filtered.length <= state.limit);
-    }
-
-    function renderShorts() {
-      if (state.observer) {
-        state.observer.disconnect();
-        state.observer = null;
-      }
-
-      const box = $("shortsContainer");
-      const shorts = state.links
-        .filter((l) => l.kind === "short" && (l.videoUrl || l.videoData))
-        .sort((a, b) => (Boolean(b.pinned) - Boolean(a.pinned)) || ((Number(b.createdAt) || 0) - (Number(a.createdAt) || 0)));
-
-      if (!shorts.length) {
-        box.innerHTML = `<div class="card"><p class="desc">Noch keine Shorts hochgeladen. Klicke auf „+ Beitrag“ und wähle „Kurzvideo / Short“.</p></div>`;
-        return;
-      }
-
-      box.innerHTML = shorts.map((s) => {
-        const src = s.videoData || s.videoUrl;
-        const owner = state.users[emailKey(s.authorEmail || "")];
-        const styleClass = owner?.nameStyle || s.authorStyle || "ns-default";
-        return `
-          <div class="short-card" data-short-id="${esc(s.id)}">
-            <video src="${esc(src)}" loop playsinline preload="metadata" ${state.muted ? "muted" : ""}></video>
-            <div class="short-actions">
-              <button type="button" data-like="${esc(s.id)}">❤ ${Number(s.likes || 0)}</button>
-              ${canManage(s) ? `<button type="button" data-edit="${esc(s.id)}">Bearbeiten</button>` : ""}
-              ${canManage(s) ? `<button type="button" class="btn-danger" data-del="${esc(s.id)}">Löschen</button>` : ""}
-            </div>
-            <div class="short-overlay">
-              <div class="${esc(styleClass)}" style="margin-bottom: 4px;">${esc(s.authorName || "Anonym")}</div>
-              <h3 class="title">${esc(s.title || "Ohne Titel")}</h3>
-              <p class="desc" style="margin-top: 4px;">${esc(s.description || "")}</p>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      const videos = [...box.querySelectorAll("video")];
-      videos.forEach((v) => {
-        v.onclick = () => {
-          if (v.paused) v.play().catch(() => {});
-          else v.pause();
-        };
-      });
-
-      if ("IntersectionObserver" in window) {
-        state.observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            const vid = entry.target.querySelector("video");
-            if (!vid) return;
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.65) {
-              vid.muted = state.muted;
-              vid.play().catch(() => {});
-            } else {
-              vid.pause();
-            }
-          });
-        }, { root: box, threshold: [0.65] });
-
-        box.querySelectorAll(".short-card").forEach((card) => state.observer.observe(card));
-      }
+      $("loadMoreBtn")?.classList.toggle("hidden", filtered.length <= state.limit);
     }
 
     function renderAdminUsers() {
       if (!isAdmin()) return;
       const box = $("adminUsersList");
+      if (!box) return;
       const entries = Object.entries(state.users);
       if (!entries.length) {
-        box.innerHTML = `<p class="desc">Noch keine Benutzer vorhanden.</p>`;
+        box.innerHTML = '<p class="desc">Noch keine Benutzer vorhanden.</p>';
         return;
       }
       box.innerHTML = entries.map(([key, u]) => {
-        const isSelf = emailKey(u?.email) === emailKey(ADMIN_EMAIL);
-        return `
-          <div class="card">
-            <div class="card-top">
-              <div>
-                <strong class="${esc(u?.nameStyle || "ns-default")}">${esc(u?.name || key)}</strong>
-                <div class="desc">${esc(u?.email || "")} ${u?.banned ? "· GESPERRT" : ""}</div>
-              </div>
-              <div class="row">
-                ${!isSelf ? `<button type="button" data-ban="${esc(key)}">${u?.banned ? "Entsperren" : "Sperren"}</button>` : ""}
-                ${!isSelf ? `<button type="button" class="btn-danger" data-deluser="${esc(key)}">Löschen</button>` : ""}
-              </div>
-            </div>
-          </div>
-        `;
+        const user = u || {};
+        const isSelf = emailKey(user.email) === emailKey(ADMIN_EMAIL);
+        return (
+          '<div class="card"><div class="card-top"><div>' +
+            '<strong class="' + esc(user.nameStyle || "ns-default") + '">' + esc(user.name || key) + "</strong>" +
+            '<div class="desc">' + esc(user.email || "") + (user.banned ? " · GESPERRT" : "") + "</div>" +
+          '</div><div class="row">' +
+            (!isSelf ? '<button type="button" data-ban="' + esc(key) + '">' + (user.banned ? "Entsperren" : "Sperren") + "</button>" : "") +
+            (!isSelf ? '<button type="button" class="btn-danger" data-deluser="' + esc(key) + '">Löschen</button>' : "") +
+          "</div></div></div>"
+        );
       }).join("");
     }
 
     function render() {
       renderAuth();
-      renderMode();
+      updateHeroStats();
       renderCategories();
       renderFeed();
-      if (state.mode === "shorts") renderShorts();
       renderAdminUsers();
     }
 
-    // Event-Listener: Ansichten & Ton
-    $("modeFeedBtn").onclick = () => {
-      state.mode = "feed";
-      if (state.observer) {
-        state.observer.disconnect();
-        state.observer = null;
+    function closeModal(id) {
+      const el = $(id);
+      if (el) el.classList.remove("open");
+      if (id === "postModal") {
+        clearTimeout(state.previewTimer);
+        if ($("codePreviewFrame")) $("codePreviewFrame").srcdoc = "";
+        $("postModalBox")?.classList.remove("editor-wide");
       }
-      render();
-    };
+      if (id === "gameModal") {
+        if ($("gameFrame")) $("gameFrame").srcdoc = "";
+        $("gameModalBox")?.classList.remove("fullscreen");
+      }
+    }
 
-    $("modeShortsBtn").onclick = () => {
-      state.mode = "shorts";
-      render();
-    };
-
-    $("muteToggleBtn").onclick = () => {
-      state.muted = !state.muted;
-      document.querySelectorAll("#shortsContainer video").forEach((v) => {
-        v.muted = state.muted;
-      });
-      renderMode();
-    };
-
-    // Event-Listener: Authentifizierung
+    // Event-Bindings
     $("openAuthBtn").onclick = () => {
       state.authRegister = false;
       $("nameField").style.display = "none";
       $("authTitle").textContent = "Anmelden";
       $("authSubmitBtn").textContent = "Einloggen";
-      $("toggleAuthModeBtn").textContent = "Konto erstellen";
       $("authModal").classList.add("open");
     };
 
@@ -1040,22 +1291,18 @@
       $("nameField").style.display = state.authRegister ? "flex" : "none";
       $("authTitle").textContent = state.authRegister ? "Registrieren" : "Anmelden";
       $("authSubmitBtn").textContent = state.authRegister ? "Konto erstellen" : "Einloggen";
-      $("toggleAuthModeBtn").textContent = state.authRegister ? "Zum Login" : "Konto erstellen";
     };
 
     $("authForm").onsubmit = async (e) => {
       e.preventDefault();
-      try {
-        const email = $("authEmail").value.trim().toLowerCase();
-        const passHash = await sha256($("authPass").value);
-        const key = emailKey(email);
-        const existing = state.users[key];
+      const email = $("authEmail").value.trim().toLowerCase();
+      const passHash = await sha256($("authPass").value);
+      const key = emailKey(email);
+      const existing = state.users[key];
 
+      try {
         if (state.authRegister) {
-          if (existing) {
-            toast("Diese E-Mail ist bereits registriert.");
-            return;
-          }
+          if (existing) return toast("E-Mail ist bereits registriert.");
           const userObj = {
             email,
             name: $("authName").value.trim() || email.split("@")[0],
@@ -1064,29 +1311,20 @@
             banned: false,
             createdAt: Date.now()
           };
-          await rtdb(`/users/${key}`, "PUT", userObj);
+          await rtdb("/users/" + key, "PUT", userObj);
           state.users[key] = userObj;
           state.session = { email, name: userObj.name, nameStyle: userObj.nameStyle };
         } else {
-          if (!existing || existing.passHash !== passHash) {
-            toast("E-Mail oder Passwort ist falsch.");
-            return;
-          }
-          if (existing.banned) {
-            toast("Dieser Account ist gesperrt.");
-            return;
-          }
+          if (!existing || existing.passHash !== passHash) return toast("Login fehlgeschlagen.");
+          if (existing.banned) return toast("Account ist gesperrt.");
           state.session = { email, name: existing.name, nameStyle: existing.nameStyle || "ns-default" };
         }
-
         localStorage.setItem("ld_session", JSON.stringify(state.session));
-        $("authModal").classList.remove("open");
-        $("authForm").reset();
+        closeModal("authModal");
         render();
         toast("Erfolgreich angemeldet.");
       } catch (err) {
-        console.error(err);
-        toast("Authentifizierung fehlgeschlagen (RTDB-Regeln prüfen).");
+        toast("Auth-Fehler (RTDB-Regeln prüfen).");
       }
     };
 
@@ -1097,212 +1335,215 @@
       toast("Abgemeldet.");
     };
 
-    // Event-Listener: Beitrag erstellen / bearbeiten
     $("newPostBtn").onclick = () => {
       $("editPostId").value = "";
       $("postModalTitle").textContent = "Beitrag erstellen";
       $("postForm").reset();
+      $("htmlSizeHint").textContent = "";
+      $("postHtmlCode").value = "";
+      setGameInputMode("file");
       $("postKind").dispatchEvent(new Event("change"));
       $("postModal").classList.add("open");
     };
 
     $("postKind").onchange = () => {
-      const kind = $("postKind").value;
-      $("urlField").classList.toggle("hidden", kind === "game");
-      $("htmlFileField").classList.toggle("hidden", kind !== "game");
-      $("videoFileField").classList.toggle("hidden", kind !== "short");
-      $("urlLabel").textContent = kind === "short"
-        ? "Video-URL (.mp4/.webm, optional bei Datei-Upload)"
-        : "URL (https://...)";
-      if (kind === "game") $("postCategory").value = "HTML Game";
-      if (kind === "short") $("postCategory").value = "Shorts";
+      const isGame = $("postKind").value === "game";
+      $("urlField").classList.toggle("hidden", isGame);
+      $("htmlFileField").classList.toggle("hidden", !isGame);
+      if (isGame) {
+        $("postCategory").value = "HTML Game";
+        setGameInputMode(state.gameInputMode);
+      } else {
+        clearTimeout(state.previewTimer);
+        $("postModalBox")?.classList.remove("editor-wide");
+        if ($("codePreviewFrame")) $("codePreviewFrame").srcdoc = "";
+      }
+    };
+
+    $("gameModeFileBtn").onclick = () => setGameInputMode("file");
+    $("gameModeCodeBtn").onclick = () => setGameInputMode("code");
+    $("refreshPreviewBtn").onclick = () => renderCodePreview();
+    $("postHtmlCode").oninput = () => scheduleCodePreview();
+
+    $("postHtmlFile").onchange = (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) {
+        $("htmlSizeHint").textContent = "";
+        return;
+      }
+      const mb = (f.size / (1024 * 1024)).toFixed(2);
+      $("htmlSizeHint").textContent = "Ausgewählt: " + f.name + " (" + mb + " MB)";
     };
 
     $("postForm").onsubmit = async (e) => {
       e.preventDefault();
-      if (!state.session) {
-        toast("Bitte zuerst anmelden.");
-        return;
-      }
+      if (!state.session) return toast("Bitte zuerst anmelden.");
 
-      try {
-        const editId = $("editPostId").value;
-        const existing = state.links.find((l) => l.id === editId);
-        const kind = $("postKind").value;
-        let url = "";
-        let htmlCode = existing?.htmlCode || "";
-        let videoUrl = existing?.videoUrl || "";
-        let videoData = existing?.videoData || "";
+      const editId = $("editPostId").value;
+      const existing = state.links.find((l) => l.id === editId);
+      const kind = $("postKind").value;
+      let url = "";
+      let htmlCode = (existing && existing.htmlCode) ? existing.htmlCode : "";
 
-        if (kind === "game") {
-          const file = $("postHtmlFile").files[0];
+      if (kind === "game") {
+        if (state.gameInputMode === "code") {
+          const rawCode = $("postHtmlCode").value || "";
+          if (!rawCode.trim() && !htmlCode) {
+            return toast("Bitte HTML/JS-Code eingeben oder eine Datei wählen.");
+          }
+          if (rawCode.trim()) {
+            htmlCode = convertCodeToHtmlDocument(rawCode);
+          }
+        } else {
+          const file = $("postHtmlFile").files && $("postHtmlFile").files[0];
           if (file) {
             if (file.size > MAX_HTML_BYTES) {
-              toast("HTML-Datei ist zu groß (max. 600 KB).");
-              return;
+              return toast("HTML-Datei ist zu groß (max. 10 MB).");
             }
             htmlCode = await file.text();
           }
-          if (!htmlCode) {
-            toast("Bitte eine .html-Datei auswählen.");
-            return;
-          }
-          videoUrl = "";
-          videoData = "";
-        } else if (kind === "short") {
-          videoUrl = normalizeUrl($("postUrl").value);
-          const vFile = $("postVideoFile").files[0];
-          if (vFile) {
-            if (vFile.size > MAX_VIDEO_BYTES) {
-              toast("Video zu groß (max. 2 MB). Nutze sonst eine direkte Video-URL.");
-              return;
-            }
-            videoData = await fileToDataUrl(vFile);
-            videoUrl = "";
-          }
-          if (!videoUrl && !videoData) {
-            toast("Bitte Video-URL oder eine Video-Datei angeben.");
-            return;
-          }
-          htmlCode = "";
-        } else {
-          url = normalizeUrl($("postUrl").value);
-          if (!url) {
-            toast("Bitte eine gültige URL (https://...) eingeben.");
-            return;
-          }
-          htmlCode = "";
-          videoUrl = "";
-          videoData = "";
         }
 
-        const payload = {
-          kind,
-          category: $("postCategory").value,
-          title: $("postTitle").value.trim(),
-          description: $("postDesc").value.trim(),
-          url,
-          htmlCode,
-          videoUrl,
-          videoData,
-          authorEmail: existing?.authorEmail || state.session.email,
-          authorName: existing?.authorName || state.session.name,
-          authorStyle: existing?.authorStyle || state.session.nameStyle || "ns-default",
-          clicks: Number(existing?.clicks) || 0,
-          likes: Number(existing?.likes) || 0,
-          pinned: Boolean(existing?.pinned),
-          createdAt: existing?.createdAt || Date.now()
-        };
+        if (!htmlCode) return toast("Bitte eine .html-Datei auswählen oder Code einfügen.");
+        if (utf8ByteLength(htmlCode) > MAX_HTML_BYTES) {
+          return toast("HTML-Spiel ist zu groß (max. 10 MB UTF-8).");
+        }
+      } else {
+        url = normalizeUrl($("postUrl").value);
+        if (!url) return toast("Ungültige URL.");
+      }
 
+      const payload = {
+        kind,
+        category: $("postCategory").value,
+        title: $("postTitle").value.trim(),
+        description: $("postDesc").value.trim(),
+        url,
+        htmlCode,
+        authorEmail: state.session.email,
+        authorName: state.session.name,
+        authorStyle: state.session.nameStyle || "ns-default",
+        clicks: (existing && existing.clicks) || 0,
+        likes: (existing && existing.likes) || 0,
+        pinned: Boolean(existing && existing.pinned),
+        createdAt: (existing && existing.createdAt) || Date.now()
+      };
+
+      try {
         if (editId) {
-          await rtdb(`/links/${editId}`, "PATCH", payload);
+          await rtdb("/links/" + editId, "PATCH", payload);
           toast("Beitrag aktualisiert.");
         } else {
           await rtdb("/links", "POST", payload);
           toast("Beitrag veröffentlicht.");
         }
-
-        $("postModal").classList.remove("open");
+        closeModal("postModal");
         await syncAll();
       } catch (err) {
-        console.error(err);
-        toast("Speichern fehlgeschlagen (Dateigröße oder RTDB-Regeln prüfen).");
+        toast("Speichern fehlgeschlagen (RTDB-Regeln oder Größe prüfen).");
       }
     };
 
-    // Event-Listener: Name-Style
-    function updateStylePreview() {
-      const style = $("styleSelect").value;
-      const preview = $("stylePreview");
-      preview.className = style;
-      preview.textContent = state.session?.name || "Vorschau Name";
-    }
-
     $("styleBtn").onclick = () => {
-      $("styleSelect").value = state.session?.nameStyle || "ns-default";
-      updateStylePreview();
+      const cur = (state.session && state.session.nameStyle) || "ns-default";
+      $("styleSelect").value = cur;
+      $("stylePreview").className = cur;
+      $("stylePreview").textContent = (state.session && state.session.name) || "Dein Name";
       $("styleModal").classList.add("open");
     };
 
-    $("styleSelect").onchange = updateStylePreview;
+    $("styleSelect").onchange = () => {
+      $("stylePreview").className = $("styleSelect").value;
+    };
 
     $("saveStyleBtn").onclick = async () => {
       if (!state.session) return;
       try {
         const style = $("styleSelect").value;
-        await rtdb(`/users/${emailKey(state.session.email)}`, "PATCH", { nameStyle: style });
+        await rtdb("/users/" + emailKey(state.session.email), "PATCH", { nameStyle: style });
         state.session.nameStyle = style;
         localStorage.setItem("ld_session", JSON.stringify(state.session));
-        $("styleModal").classList.remove("open");
+        closeModal("styleModal");
         await syncAll();
         toast("Name-Style gespeichert.");
       } catch (err) {
-        console.error(err);
         toast("Name-Style konnte nicht gespeichert werden.");
       }
     };
 
-    // Zentrale Aktionsbehandlung für Feed & Shorts
-    async function handleItemAction(btn) {
+    $("itemsContainer").onclick = async (e) => {
+      const btn = e.target.closest("button");
       if (!btn) return;
-      const id = btn.dataset.open || btn.dataset.play || btn.dataset.short || btn.dataset.like || btn.dataset.pin || btn.dataset.edit || btn.dataset.del;
+      const id = btn.dataset.open || btn.dataset.play || btn.dataset.like || btn.dataset.share || btn.dataset.pin || btn.dataset.edit || btn.dataset.del;
       const item = state.links.find((l) => l.id === id);
 
       try {
-        if (btn.dataset.open && item?.url) {
-          await rtdb(`/links/${item.id}`, "PATCH", { clicks: (Number(item.clicks) || 0) + 1 });
+        if (btn.dataset.open && item && item.url) {
+          await rtdb("/links/" + item.id, "PATCH", { clicks: (item.clicks || 0) + 1 });
           window.open(item.url, "_blank", "noopener,noreferrer");
           syncAll();
-        } else if (btn.dataset.play && item?.htmlCode) {
-          await rtdb(`/links/${item.id}`, "PATCH", { clicks: (Number(item.clicks) || 0) + 1 });
+        } else if (btn.dataset.play && item && item.htmlCode) {
+          await rtdb("/links/" + item.id, "PATCH", { clicks: (item.clicks || 0) + 1 });
           state.activeGameHtml = item.htmlCode;
-          $("gameModalTitle").textContent = item.title || "HTML-Spiel";
+          $("gameModalTitle").textContent = item.title || "Spiel";
           $("gameFrame").srcdoc = item.htmlCode;
           $("gameModal").classList.add("open");
           syncAll();
-        } else if (btn.dataset.short) {
-          state.mode = "shorts";
-          render();
-          const target = document.querySelector(`[data-short-id="${CSS.escape(btn.dataset.short)}"]`);
-          target?.scrollIntoView({ behavior: "smooth" });
         } else if (btn.dataset.like && item) {
-          await rtdb(`/links/${item.id}`, "PATCH", { likes: (Number(item.likes) || 0) + 1 });
+          await rtdb("/links/" + item.id, "PATCH", { likes: (item.likes || 0) + 1 });
           syncAll();
+        } else if (btn.dataset.share && item) {
+          const shareUrl = item.url || location.href;
+          if (navigator.share) {
+            navigator.share({ title: item.title, text: item.description || "", url: shareUrl }).catch(() => {});
+          } else if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareUrl).then(() => toast("Link kopiert!")).catch(() => toast("Kopieren fehlgeschlagen."));
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = shareUrl;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            toast("Link kopiert!");
+          }
         } else if (btn.dataset.pin && isAdmin() && item) {
-          await rtdb(`/links/${item.id}`, "PATCH", { pinned: !Boolean(item.pinned) });
+          await rtdb("/links/" + item.id, "PATCH", { pinned: !item.pinned });
           syncAll();
         } else if (btn.dataset.edit && item && canManage(item)) {
           $("editPostId").value = item.id;
           $("postModalTitle").textContent = "Beitrag bearbeiten";
           $("postKind").value = item.kind || "link";
-          $("postKind").dispatchEvent(new Event("change"));
           $("postCategory").value = item.category || "Website";
           $("postTitle").value = item.title || "";
-          $("postUrl").value = item.url || item.videoUrl || "";
+          $("postUrl").value = item.url || "";
           $("postDesc").value = item.description || "";
+          $("htmlSizeHint").textContent = "";
+
+          if ((item.kind || "link") === "game") {
+            $("postHtmlCode").value = item.htmlCode || "";
+            state.gameInputMode = item.htmlCode ? "code" : "file";
+          } else {
+            $("postHtmlCode").value = "";
+            state.gameInputMode = "file";
+          }
+          $("postKind").dispatchEvent(new Event("change"));
           $("postModal").classList.add("open");
         } else if (btn.dataset.del && item && canManage(item)) {
-          await rtdb(`/links/${item.id}`, "DELETE");
+          await rtdb("/links/" + item.id, "DELETE");
           toast("Beitrag gelöscht.");
           syncAll();
         }
       } catch (err) {
-        console.error(err);
         toast("Aktion fehlgeschlagen.");
       }
-    }
+    };
 
-    $("itemsContainer").onclick = (e) => handleItemAction(e.target.closest("button"));
-    $("shortsContainer").onclick = (e) => handleItemAction(e.target.closest("button"));
-
-    // Admin-Cockpit Events
     $("adminBtn").onclick = () => {
       if (!isAdmin()) return;
       renderAdminUsers();
       $("adminSection").classList.remove("hidden");
-      $("adminSection").scrollIntoView({ behavior: "smooth" });
     };
-
     $("closeAdminBtn").onclick = () => $("adminSection").classList.add("hidden");
 
     $("adminUsersList").onclick = async (e) => {
@@ -1312,21 +1553,18 @@
       try {
         if (btn.dataset.ban) {
           const k = btn.dataset.ban;
-          await rtdb(`/users/${k}`, "PATCH", { banned: !Boolean(state.users[k]?.banned) });
-          toast("Benutzerstatus aktualisiert.");
+          const cur = Boolean(state.users[k] && state.users[k].banned);
+          await rtdb("/users/" + k, "PATCH", { banned: !cur });
           syncAll();
         } else if (btn.dataset.deluser) {
-          await rtdb(`/users/${btn.dataset.deluser}`, "DELETE");
-          toast("Benutzer gelöscht.");
+          await rtdb("/users/" + btn.dataset.deluser, "DELETE");
           syncAll();
         }
       } catch (err) {
-        console.error(err);
         toast("Admin-Aktion fehlgeschlagen.");
       }
     };
 
-    // Filter, Suche, Sortierung, Ansicht & Pagination
     $("categoryBar").onclick = (e) => {
       const btn = e.target.closest("[data-cat]");
       if (!btn) return;
@@ -1335,69 +1573,35 @@
       render();
     };
 
-    $("searchInput").oninput = (e) => {
-      state.search = e.target.value;
-      state.limit = PAGE_SIZE;
-      renderFeed();
-    };
-
-    $("typeFilter").onchange = (e) => {
-      state.type = e.target.value;
-      state.limit = PAGE_SIZE;
-      renderFeed();
-    };
-
-    $("sortSelect").onchange = (e) => {
-      state.sort = e.target.value;
-      renderFeed();
-    };
-
+    $("searchInput").oninput = (e) => { state.search = e.target.value; renderFeed(); };
+    $("typeFilter").onchange = (e) => { state.type = e.target.value; renderFeed(); };
+    $("sortSelect").onchange = (e) => { state.sort = e.target.value; renderFeed(); };
     $("viewToggleBtn").onclick = () => {
       state.view = state.view === "grid" ? "list" : "grid";
       localStorage.setItem("ld_view", state.view);
       renderFeed();
     };
-
-    $("loadMoreBtn").onclick = () => {
-      state.limit += PAGE_SIZE;
-      renderFeed();
-    };
-
-    // Spiele-Player Controls
-    $("reloadGameBtn").onclick = () => {
-      $("gameFrame").srcdoc = state.activeGameHtml;
-    };
-
-    // Modals schließen (Buttons, Backdrop, Escape)
-    function closeModalById(id) {
-      const el = $(id);
-      if (!el) return;
-      el.classList.remove("open");
-      if (id === "gameModal") $("gameFrame").srcdoc = "";
-    }
+    $("loadMoreBtn").onclick = () => { state.limit += PAGE_SIZE; renderFeed(); };
+    $("reloadGameBtn").onclick = () => { $("gameFrame").srcdoc = state.activeGameHtml; };
+    $("fullscreenGameBtn").onclick = () => { $("gameModalBox").classList.toggle("fullscreen"); };
 
     document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.onclick = () => closeModalById(btn.dataset.close);
-    });
-
-    document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
-      backdrop.onclick = (e) => {
-        if (e.target === backdrop) closeModalById(backdrop.id);
-      };
+      btn.onclick = () => closeModal(btn.dataset.close);
     });
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        document.querySelectorAll(".modal-backdrop.open").forEach((m) => closeModalById(m.id));
+        ["authModal", "postModal", "styleModal", "gameModal"].forEach((id) => {
+          if ($(id)?.classList.contains("open")) closeModal(id);
+        });
       }
     });
 
-    // Session wiederherstellen & starten
     try {
       const saved = localStorage.getItem("ld_session");
       if (saved) state.session = JSON.parse(saved);
-    } catch {
-      localStorage.removeItem("ld_session");
+    } catch (e) {
+      state.session = null;
     }
 
     render();
